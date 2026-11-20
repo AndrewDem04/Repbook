@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repbook.app/schema/program.json",
+  "title": "Repbook program",
+  "description": "A gym program for Repbook. Human-readable reference: docs/PROGRAM_FORMAT.md.",
+  "type": "object",
+  "required": ["name", "days"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "author": { "type": "string", "maxLength": 60 },
+    "description": { "type": "string", "maxLength": 200 },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/day" }
+    },
+    "extras": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/extra" }
+    }
+  },
+  "$defs": {
+    "day": {
+      "type": "object",
+      "required": ["exercises"],
+      "properties": {
+        "name": { "type": "string", "maxLength": 40, "description": "Defaults to 'Day N'" },
+        "title": { "type": "string", "maxLength": 60 },
+        "subtitle": { "type": "string", "maxLength": 80 },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "exercises": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/exercise" }
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "local": { "type": "string", "maxLength": 60, "description": "Name in the user's language, shown as the title" },
+        "group": { "type": "string", "maxLength": 40 },
+        "sets": { "type": "integer", "minimum": 1, "maximum": 20, "default": 3 },
+        "optionalSets": { "type": "integer", "minimum": 0, "maximum": 5, "default": 0 },
+        "reps": { "type": ["string", "number"], "default": "10" },
+        "rest": { "type": "number", "exclusiveMinimum": 0, "maximum": 600, "default": 90, "description": "Seconds" },
+        "alternatives": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "maxLength": 60 },
+          "default": []
+        },
+        "note": { "type": "string", "maxLength": 80 }
+      }
+    },
+    "extra": {
+      "type": "object",
+      "required": ["title", "groups"],
+      "properties": {
+        "title": { "type": "string", "maxLength": 40 },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["items"],
+            "properties": {
+              "name": { "type": "string", "maxLength": 40 },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "items": { "type": "string" },
+                  "description": "[name, detail]"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

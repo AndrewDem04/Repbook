@@ -1,0 +1,72 @@
+{
+  "name": "My Program",
+  "author": "Your name",
+  "description": "One line about the program",
+  "days": [
+    {
+      "name": "Day 1",
+      "title": "Push",
+      "subtitle": "Chest · Shoulders · Triceps",
+      "color": "#ff6b4a",
+      "exercises": [
+        {
+          "name": "Bench Press",
+          "local": "Πιέσεις πάγκου",
+          "group": "Chest",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "8-10",
+          "rest": 150,
+          "alternatives": [
+            "Smith bench press",
+            "Chest press machine"
+          ]
+        },
+        {
+          "name": "Lateral Raises",
+          "group": "Shoulders",
+          "sets": 3,
+          "reps": "12-15",
+          "rest": 75,
+          "alternatives": [
+            "Cable lateral raise"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Day 2",
+      "title": "Pull",
+      "color": "#3d8bfd",
+      "exercises": [
+        {
+          "name": "Pulldowns",
+          "group": "Back",
+          "sets": 4,
+          "reps": "10"
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "title": "Core",
+      "subtitle": "Optional",
+      "groups": [
+        {
+          "name": "Abs",
+          "items": [
+            [
+              "Plank",
+              "3 × 60 s"
+            ],
+            [
+              "Cable crunch",
+              "3 × 15"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

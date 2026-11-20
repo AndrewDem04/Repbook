@@ -1,0 +1,553 @@
+{
+  "name": "3-Day Aesthetic Split",
+  "author": "Andreas",
+  "description": "3 gym days for strength. Cardio, core and stretching on the other days.",
+  "days": [
+    {
+      "name": "Day 1",
+      "title": "Στήθος · Τρικέφαλοι · Ώμοι",
+      "subtitle": "Chest · Triceps · Shoulders",
+      "color": "#ff6b4a",
+      "exercises": [
+        {
+          "local": "Ανοίγματα",
+          "name": "Flyes",
+          "group": "Chest",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 90,
+          "alternatives": [
+            "Pec deck",
+            "Cable crossover",
+            "Flat DB flyes"
+          ]
+        },
+        {
+          "local": "Επικλινές με αλτήρες",
+          "name": "Incline DB Press",
+          "group": "Chest",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 150,
+          "alternatives": [
+            "Incline machine press",
+            "Incline Smith press",
+            "Low-to-high cable fly"
+          ]
+        },
+        {
+          "local": "Πιέσεις πάγκου επικλινή",
+          "name": "Incline Bench",
+          "group": "Chest",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 150,
+          "alternatives": [
+            "Incline Smith press",
+            "Flat bench press",
+            "Chest press machine"
+          ]
+        },
+        {
+          "local": "Πιέσεις ώμων",
+          "name": "Shoulder Press",
+          "group": "Shoulders",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 150,
+          "alternatives": [
+            "Seated DB press",
+            "Shoulder press machine",
+            "Smith shoulder press",
+            "Arnold press"
+          ]
+        },
+        {
+          "local": "Πλάγιες προτάσεις",
+          "name": "Lateral Raises",
+          "group": "Shoulders",
+          "sets": 2,
+          "optionalSets": 1,
+          "reps": "12–15",
+          "rest": 75,
+          "alternatives": [
+            "Cable lateral raise",
+            "Lateral raise machine",
+            "Seated DB lateral raise"
+          ]
+        },
+        {
+          "local": "Προτάσεις εμπρός",
+          "name": "Front Raises",
+          "group": "Shoulders",
+          "sets": 2,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 75,
+          "alternatives": [
+            "Cable front raise",
+            "Plate front raise",
+            "Single-arm DB front raise"
+          ]
+        },
+        {
+          "local": "Εκτάσεις τροχαλία",
+          "name": "Cable Pushdowns",
+          "group": "Triceps",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 75,
+          "alternatives": [
+            "Rope pushdown",
+            "V-bar pushdown",
+            "Single-arm pushdown",
+            "Dip machine"
+          ]
+        },
+        {
+          "local": "Γαλλικές εκτάσεις",
+          "name": "French Press",
+          "group": "Triceps",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "8",
+          "rest": 90,
+          "alternatives": [
+            "EZ-bar skull crushers",
+            "Overhead cable extension",
+            "Overhead DB extension"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Day 2",
+      "title": "Πλάτη · Δικέφαλοι · Ώμοι",
+      "subtitle": "Back · Biceps · Rear/Side Delts",
+      "color": "#3d8bfd",
+      "exercises": [
+        {
+          "local": "Εμπροσθολαίμιες - Εμπρός",
+          "name": "Front Pulldowns",
+          "group": "Back",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 150,
+          "alternatives": [
+            "Pull-ups / assisted",
+            "Machine pulldown",
+            "Single-arm cable pulldown"
+          ]
+        },
+        {
+          "local": "T-Bar Row",
+          "name": "T-Bar Row",
+          "group": "Back",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 150,
+          "alternatives": [
+            "Chest-supported row",
+            "Barbell row",
+            "One-arm DB row",
+            "Seated cable row"
+          ]
+        },
+        {
+          "local": "Εμπροσθολαίμιες - Κλειστά",
+          "name": "Close Pulldowns",
+          "group": "Back",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 120,
+          "alternatives": [
+            "V-handle pulldown",
+            "Close-grip cable row",
+            "Straight-arm pulldown"
+          ]
+        },
+        {
+          "local": "Πλάγιες προτάσεις",
+          "name": "Lateral Raises",
+          "group": "Shoulders",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 75,
+          "alternatives": [
+            "Cable lateral raise",
+            "Lateral raise machine",
+            "Seated DB lateral raise"
+          ]
+        },
+        {
+          "local": "Οπίσθιοι δελτοειδείς",
+          "name": "Rear Delt Flyes",
+          "group": "Shoulders",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 75,
+          "alternatives": [
+            "Reverse pec deck",
+            "Cable face pull",
+            "Bent-over DB rear fly"
+          ]
+        },
+        {
+          "local": "Κάμψεις αλτήρων",
+          "name": "Dumbbell Curls",
+          "group": "Biceps",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 75,
+          "alternatives": [
+            "EZ-bar curl",
+            "Cable curl",
+            "Incline DB curl",
+            "Preacher curl"
+          ]
+        },
+        {
+          "local": "Σφυριά",
+          "name": "Hammer Curls",
+          "group": "Biceps",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "8",
+          "rest": 75,
+          "alternatives": [
+            "Rope hammer curl",
+            "Cross-body hammer curl",
+            "Reverse-grip EZ curl"
+          ]
+        },
+        {
+          "local": "Ωμοπλάτες",
+          "name": "Shrugs",
+          "group": "Traps",
+          "sets": 2,
+          "optionalSets": 1,
+          "reps": "12",
+          "rest": 75,
+          "alternatives": [
+            "DB shrugs",
+            "Smith shrugs",
+            "Trap-bar shrugs"
+          ],
+          "note": "Optional exercise"
+        }
+      ]
+    },
+    {
+      "name": "Day 3",
+      "title": "Πόδια · Γάμπες",
+      "subtitle": "Legs · Calves",
+      "color": "#1fb877",
+      "exercises": [
+        {
+          "local": "Πρέσα ποδιών",
+          "name": "Leg Press",
+          "group": "Quads",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 150,
+          "alternatives": [
+            "Pendulum squat",
+            "Smith squat",
+            "Barbell back squat"
+          ]
+        },
+        {
+          "local": "Καθίσματα Hack Squat",
+          "name": "Hack Squats",
+          "group": "Quads",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 150,
+          "alternatives": [
+            "Smith squat",
+            "Belt squat",
+            "Goblet squat",
+            "Narrow-stance leg press"
+          ]
+        },
+        {
+          "local": "Ρουμάνικες άρσεις",
+          "name": "Romanian Deadlift",
+          "group": "Hamstrings & Glutes",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "8–10",
+          "rest": 150,
+          "alternatives": [
+            "DB RDL",
+            "Smith RDL",
+            "Weighted 45° back extension"
+          ]
+        },
+        {
+          "local": "Προβολές",
+          "name": "Lunges",
+          "group": "Hamstrings & Glutes",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "8 / leg",
+          "rest": 90,
+          "alternatives": [
+            "Bulgarian split squat",
+            "Walking lunges",
+            "Reverse Smith lunges",
+            "Step-ups"
+          ]
+        },
+        {
+          "local": "Κάμψεις ποδιών",
+          "name": "Leg Curls",
+          "group": "Hamstrings & Glutes",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10–12",
+          "rest": 90,
+          "alternatives": [
+            "Seated leg curl",
+            "Lying leg curl",
+            "Single-leg cable curl"
+          ]
+        },
+        {
+          "local": "Εκτάσεις τετρακέφαλων",
+          "name": "Leg Extensions",
+          "group": "Quads",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "12",
+          "rest": 75,
+          "alternatives": [
+            "Single-leg extension",
+            "Sissy squat",
+            "Elevated split squat"
+          ]
+        },
+        {
+          "local": "Hip Thrust",
+          "name": "Hip Thrust",
+          "group": "Hamstrings & Glutes",
+          "sets": 3,
+          "optionalSets": 1,
+          "reps": "10",
+          "rest": 90,
+          "alternatives": [
+            "Glute bridge",
+            "Smith hip thrust",
+            "Hip thrust machine",
+            "Cable kickback"
+          ],
+          "note": "Optional exercise"
+        },
+        {
+          "local": "Άρσεις γαμπών Αλογάκι",
+          "name": "Machine Calf Raises",
+          "group": "Calves",
+          "sets": 4,
+          "optionalSets": 1,
+          "reps": "15",
+          "rest": 60,
+          "alternatives": [
+            "Seated calf raise",
+            "Calf press on leg press",
+            "Smith standing calf raise"
+          ]
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "title": "Core",
+      "subtitle": "Pick 3–4, one from each group. After cardio, 2–3× a week.",
+      "groups": [
+        {
+          "name": "Upper abs",
+          "items": [
+            [
+              "Cable crunch",
+              "3 × 12–15"
+            ],
+            [
+              "Machine crunch",
+              "3 × 12–15"
+            ],
+            [
+              "Decline crunch",
+              "3 × 12–15"
+            ],
+            [
+              "Weighted floor crunch",
+              "3 × 15"
+            ]
+          ]
+        },
+        {
+          "name": "Lower abs",
+          "items": [
+            [
+              "Hanging leg raise",
+              "3 × 10–15"
+            ],
+            [
+              "Captain's chair knee raise",
+              "3 × 12–15"
+            ],
+            [
+              "Lying leg raise",
+              "3 × 15"
+            ],
+            [
+              "Reverse crunch",
+              "3 × 15"
+            ]
+          ]
+        },
+        {
+          "name": "Obliques",
+          "items": [
+            [
+              "Cable woodchopper",
+              "3 × 12 / side"
+            ],
+            [
+              "Russian twist (plate)",
+              "3 × 20"
+            ],
+            [
+              "Side plank",
+              "3 × 30–45 s"
+            ],
+            [
+              "Bicycle crunch",
+              "3 × 20"
+            ]
+          ]
+        },
+        {
+          "name": "Stability",
+          "items": [
+            [
+              "Plank",
+              "3 × 45–60 s"
+            ],
+            [
+              "Ab wheel rollout",
+              "3 × 8–12"
+            ],
+            [
+              "Dead bug",
+              "3 × 10 / side"
+            ],
+            [
+              "Back extension",
+              "3 × 12–15"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stretching",
+      "subtitle": "Hold each 30–45 s, 2× per side. No bouncing.",
+      "groups": [
+        {
+          "name": "Upper body",
+          "items": [
+            [
+              "Doorway chest stretch",
+              "Chest, front delts"
+            ],
+            [
+              "Cross-body shoulder",
+              "Rear & side delts"
+            ],
+            [
+              "Overhead triceps",
+              "Triceps, lats"
+            ],
+            [
+              "Lat stretch on rack",
+              "Lats, upper back"
+            ],
+            [
+              "Child's pose",
+              "Back, shoulders"
+            ],
+            [
+              "Biceps wall stretch",
+              "Biceps, forearms"
+            ]
+          ]
+        },
+        {
+          "name": "Lower body",
+          "items": [
+            [
+              "Standing quad stretch",
+              "Quads"
+            ],
+            [
+              "Kneeling hip flexor",
+              "Hip flexors"
+            ],
+            [
+              "Seated hamstring",
+              "Hamstrings"
+            ],
+            [
+              "Pigeon stretch",
+              "Glutes, hips"
+            ],
+            [
+              "Butterfly stretch",
+              "Inner thighs"
+            ],
+            [
+              "Wall calf stretch",
+              "Calves"
+            ]
+          ]
+        },
+        {
+          "name": "Mobility · before lifting",
+          "items": [
+            [
+              "Cat-cow",
+              "Spine"
+            ],
+            [
+              "Thoracic rotation",
+              "Upper back"
+            ],
+            [
+              "Band pull-apart",
+              "Before push day"
+            ],
+            [
+              "Leg swings",
+              "Before leg day"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

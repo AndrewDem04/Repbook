@@ -1,0 +1,9 @@
+{
+  "name": "  Minimal  ",
+  "days": [
+    { "exercises": [ { "name": "Squat", "reps": 8, "rest": 9999, "sets": "4" } ] },
+    { "name": "", "color": "red", "exercises": [ { "name": "Row", "rest": -5, "alternatives": ["A", 3, "B"] } ] }
+  ],
+  "extras": [ { "title": "Core", "groups": [ { "name": "Abs", "items": [ ["Plank", "60 s"], ["Crunch"], [] ] } ] }, { "notTitle": true } ],
+  "unknownField": 1
+}

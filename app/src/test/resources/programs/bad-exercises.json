@@ -1,0 +1,12 @@
+{
+  "name": "P",
+  "days": [
+    {
+      "exercises": [
+        { "sets": 3 },
+        { "name": "Squat", "sets": 25, "optionalSets": 9 },
+        { "name": "Bench", "sets": 2.5, "optionalSets": -1 }
+      ]
+    }
+  ]
+}

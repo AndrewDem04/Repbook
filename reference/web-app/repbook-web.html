@@ -1,0 +1,618 @@
+<title>Repbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* Layout: one narrow phone column of white cards on a warm grey ground, a colored band per training day, fixed tab bar at the bottom. */
+:root {
+  --bg: #f3f2ee; --card: #ffffff; --fg: #1d1c21; --muted: #6f6d78; --line: #e7e5df; --chip: #efeee9;
+  --accent: #ff6b4a; --ok: #1fb877; --warn: #e2532f; --shadow: 0 1px 2px rgba(29, 28, 33, .06);
+  --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --nav-h: 64px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131317; --card: #1d1d23; --fg: #ececf1; --muted: #9b99a7; --line: #2b2b34; --chip: #27272f;
+  --shadow: none; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #131317; --card: #1d1d23; --fg: #ececf1; --muted: #9b99a7; --line: #2b2b34; --chip: #27272f;
+  --shadow: none; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 2px solid var(--c, var(--accent)); outline-offset: 2px; }
+.wrap { max-width: 520px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 calc(var(--nav-h) + 96px + env(safe-area-inset-bottom, 0px)); }
+
+/* headers */
+.top { padding-block: 22px 14px; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--c, var(--accent)); }
+h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 0; text-wrap: balance; }
+h2 { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 24px 4px 10px; }
+.sub { color: var(--muted); margin-top: 4px; }
+.band { background: var(--c); color: #fff; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 16px; padding: 22px max(16px, env(safe-area-inset-left, 0px)) 20px; border-radius: 0 0 26px 26px; }
+.band .eyebrow { color: rgba(255,255,255,.85); }
+.band h1 { color: #fff; font-size: 26px; }
+.band .sub { color: rgba(255,255,255,.9); }
+.back { font-weight: 700; font-size: 14px; padding: 4px 0; margin-bottom: 8px; color: inherit; opacity: .9; }
+
+/* cards */
+.card { background: var(--card); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.daycard { display: flex; gap: 14px; align-items: center; text-align: left; width: 100%; border-left: 6px solid var(--c); }
+.daycard .num { font-size: 30px; font-weight: 800; color: var(--c); width: 28px; text-align: center; font-family: var(--mono); }
+.daycard .t { font-weight: 800; font-size: 16px; }
+.daycard .m { color: var(--muted); font-size: 13px; }
+.daycard .go { margin-left: auto; font-weight: 800; color: var(--c); font-size: 14px; white-space: nowrap; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { background: var(--chip); padding: 11px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+.btn.primary { background: var(--c, var(--accent)); color: #fff; }
+.btn.ghost { background: transparent; border: 1.5px solid var(--line); }
+.btn.danger { background: var(--warn); color: #fff; }
+.btn.wide { width: 100%; padding: 15px; font-size: 16px; border-radius: 14px; }
+.resume { display: flex; align-items: center; gap: 12px; border: 2px solid var(--c); }
+.resume b { display: block; }
+.pill { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 3px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); }
+
+/* workout */
+.progress { height: 8px; background: rgba(255,255,255,.3); border-radius: 99px; overflow: hidden; margin-top: 14px; }
+.progress i { display: block; height: 100%; background: #fff; border-radius: 99px; transition: width .25s; }
+.ptext { font-size: 13px; margin-top: 6px; color: rgba(255,255,255,.9); font-variant-numeric: tabular-nums; }
+.grp { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c); margin: 18px 4px 8px; }
+.ex.complete { outline: 2px solid var(--ok); }
+.exhead { display: flex; gap: 12px; align-items: flex-start; }
+.n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.ex.complete .n { background: var(--ok); }
+.exname { flex: 1; min-width: 0; }
+.exname b { display: block; font-size: 17px; line-height: 1.25; }
+.exname span { color: var(--muted); font-size: 13.5px; }
+.target { font-family: var(--mono); font-weight: 700; font-size: 18px; white-space: nowrap; text-align: right; }
+.target small { color: var(--c); font-size: 13px; }
+.target div { font-size: 13px; color: var(--muted); }
+.last { font-size: 13px; color: var(--muted); margin: 8px 0 2px 40px; }
+.last b { color: var(--fg); font-family: var(--mono); font-weight: 600; }
+.sets { margin: 10px 0 0 40px; display: flex; flex-direction: column; gap: 6px; }
+.set { display: grid; grid-template-columns: 56px 1fr 1fr 44px; gap: 6px; align-items: center; }
+.set .lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+.set.opt .lbl { color: var(--c); }
+.set input { width: 100%; min-width: 0; padding: 10px 34px 10px 6px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); font-family: var(--mono); font-size: 16px; text-align: center; }
+.set.opt input { border-style: dashed; }
+.set .unit { position: relative; }
+.set .unit::after { content: attr(data-u); position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); pointer-events: none; }
+.chk { width: 44px; height: 42px; border-radius: 10px; border: 1.5px solid var(--line); display: grid; place-items: center; font-weight: 800; color: var(--muted); }
+.chk.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+.swapbar { margin: 10px 0 0 40px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.swapbtn { font-size: 13px; font-weight: 700; color: var(--c); padding: 4px 0; }
+.chip { font-size: 13px; padding: 6px 10px; border-radius: 9px; background: var(--chip); font-weight: 600; }
+.chip.on { background: var(--c); color: #fff; }
+.using { font-size: 13px; color: var(--muted); margin: 6px 0 0 40px; }
+.using b { color: var(--fg); }
+
+/* rest timer */
+.timer { position: fixed; left: 0; right: 0; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
+.timer .in { max-width: 520px; margin: 0 auto; background: var(--fg); color: var(--bg); border-radius: 16px; padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.timer .clock { font-family: var(--mono); font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+.timer .lbl { font-size: 12px; opacity: .7; flex: 1; }
+.timer button { color: var(--bg); background: rgba(127,127,127,.25); padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; }
+.timer.done .in { background: var(--ok); color: #fff; }
+.timer.done button { color: #fff; }
+
+/* lists */
+.li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.li:last-child { border-bottom: 0; }
+.li span:last-child { color: var(--muted); text-align: right; font-size: 14px; }
+.hist summary { list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: center; }
+.hist summary::-webkit-details-marker { display: none; }
+.hist .dot { width: 10px; height: 36px; border-radius: 6px; background: var(--c); flex: none; }
+.hist .meta { color: var(--muted); font-size: 13px; }
+.hist .vol { margin-left: auto; font-family: var(--mono); font-weight: 700; text-align: right; font-size: 14px; }
+.hist .vol small { display: block; font-family: var(--font); color: var(--muted); font-weight: 600; font-size: 11px; }
+.hist .detail { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.hist .detail .li span:last-child { font-family: var(--mono); font-size: 13px; }
+
+/* import */
+textarea { width: 100%; min-height: 220px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); padding: 12px; font-family: var(--mono); font-size: 12px; line-height: 1.5; resize: vertical; }
+.file { display: block; border: 2px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; font-weight: 700; cursor: pointer; }
+.file input { display: none; }
+.msg { border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.msg.err { background: color-mix(in srgb, var(--warn) 14%, var(--card)); color: var(--fg); border-left: 4px solid var(--warn); }
+.msg.ok { background: color-mix(in srgb, var(--ok) 14%, var(--card)); border-left: 4px solid var(--ok); }
+.msg ul { margin: 6px 0 0; padding-left: 18px; }
+.help { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.help code { font-family: var(--mono); font-size: 12px; background: var(--chip); color: var(--fg); padding: 1px 5px; border-radius: 5px; }
+.confirm { border: 2px solid var(--warn); }
+.empty { text-align: center; padding: 30px 16px; color: var(--muted); }
+.empty b { display: block; color: var(--fg); font-size: 17px; margin-bottom: 4px; }
+
+/* nav */
+nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px)); z-index: 30; }
+nav .in { max-width: 520px; margin: 0 auto; display: flex; height: var(--nav-h); }
+nav button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; color: var(--muted); }
+nav button.on { color: var(--fg); }
+nav svg { width: 22px; height: 22px; }
+nav button.on svg { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div id="app" class="wrap"></div>
+<div id="timer" class="timer" hidden></div>
+<nav><div class="in" id="nav"></div></nav>
+
+<script>
+/* ---------- Built-in program ---------- */
+const C1 = '#ff6b4a', C2 = '#3d8bfd', C3 = '#1fb877';
+const ex = (local, name, group, sets, reps, rest, alternatives, note) =>
+  ({ local, name, group, sets, optionalSets: 1, reps, rest, alternatives, ...(note ? { note } : {}) });
+
+const BUILTIN = {
+  id: 'builtin', builtin: true,
+  name: '3-Day Aesthetic Split', author: 'Andreas',
+  description: '3 gym days for strength. Cardio, core and stretching on the other days.',
+  days: [
+    { name: 'Day 1', title: 'Στήθος · Τρικέφαλοι · Ώμοι', subtitle: 'Chest · Triceps · Shoulders', color: C1, exercises: [
+      ex('Ανοίγματα', 'Flyes', 'Chest', 4, '10', 90, ['Pec deck', 'Cable crossover', 'Flat DB flyes']),
+      ex('Επικλινές με αλτήρες', 'Incline DB Press', 'Chest', 4, '10', 150, ['Incline machine press', 'Incline Smith press', 'Low-to-high cable fly']),
+      ex('Πιέσεις πάγκου επικλινή', 'Incline Bench', 'Chest', 3, '10', 150, ['Incline Smith press', 'Flat bench press', 'Chest press machine']),
+      ex('Πιέσεις ώμων', 'Shoulder Press', 'Shoulders', 3, '10', 150, ['Seated DB press', 'Shoulder press machine', 'Smith shoulder press', 'Arnold press']),
+      ex('Πλάγιες προτάσεις', 'Lateral Raises', 'Shoulders', 2, '12–15', 75, ['Cable lateral raise', 'Lateral raise machine', 'Seated DB lateral raise']),
+      ex('Προτάσεις εμπρός', 'Front Raises', 'Shoulders', 2, '10', 75, ['Cable front raise', 'Plate front raise', 'Single-arm DB front raise']),
+      ex('Εκτάσεις τροχαλία', 'Cable Pushdowns', 'Triceps', 4, '10', 75, ['Rope pushdown', 'V-bar pushdown', 'Single-arm pushdown', 'Dip machine']),
+      ex('Γαλλικές εκτάσεις', 'French Press', 'Triceps', 3, '8', 90, ['EZ-bar skull crushers', 'Overhead cable extension', 'Overhead DB extension']),
+    ]},
+    { name: 'Day 2', title: 'Πλάτη · Δικέφαλοι · Ώμοι', subtitle: 'Back · Biceps · Rear/Side Delts', color: C2, exercises: [
+      ex('Εμπροσθολαίμιες - Εμπρός', 'Front Pulldowns', 'Back', 4, '10', 150, ['Pull-ups / assisted', 'Machine pulldown', 'Single-arm cable pulldown']),
+      ex('T-Bar Row', 'T-Bar Row', 'Back', 3, '10', 150, ['Chest-supported row', 'Barbell row', 'One-arm DB row', 'Seated cable row']),
+      ex('Εμπροσθολαίμιες - Κλειστά', 'Close Pulldowns', 'Back', 4, '10', 120, ['V-handle pulldown', 'Close-grip cable row', 'Straight-arm pulldown']),
+      ex('Πλάγιες προτάσεις', 'Lateral Raises', 'Shoulders', 3, '10', 75, ['Cable lateral raise', 'Lateral raise machine', 'Seated DB lateral raise']),
+      ex('Οπίσθιοι δελτοειδείς', 'Rear Delt Flyes', 'Shoulders', 3, '10', 75, ['Reverse pec deck', 'Cable face pull', 'Bent-over DB rear fly']),
+      ex('Κάμψεις αλτήρων', 'Dumbbell Curls', 'Biceps', 4, '10', 75, ['EZ-bar curl', 'Cable curl', 'Incline DB curl', 'Preacher curl']),
+      ex('Σφυριά', 'Hammer Curls', 'Biceps', 3, '8', 75, ['Rope hammer curl', 'Cross-body hammer curl', 'Reverse-grip EZ curl']),
+      ex('Ωμοπλάτες', 'Shrugs', 'Traps', 2, '12', 75, ['DB shrugs', 'Smith shrugs', 'Trap-bar shrugs'], 'Optional exercise'),
+    ]},
+    { name: 'Day 3', title: 'Πόδια · Γάμπες', subtitle: 'Legs · Calves', color: C3, exercises: [
+      ex('Πρέσα ποδιών', 'Leg Press', 'Quads', 4, '10', 150, ['Pendulum squat', 'Smith squat', 'Barbell back squat']),
+      ex('Καθίσματα Hack Squat', 'Hack Squats', 'Quads', 3, '10', 150, ['Smith squat', 'Belt squat', 'Goblet squat', 'Narrow-stance leg press']),
+      ex('Ρουμάνικες άρσεις', 'Romanian Deadlift', 'Hamstrings & Glutes', 3, '8–10', 150, ['DB RDL', 'Smith RDL', 'Weighted 45° back extension']),
+      ex('Προβολές', 'Lunges', 'Hamstrings & Glutes', 3, '8 / leg', 90, ['Bulgarian split squat', 'Walking lunges', 'Reverse Smith lunges', 'Step-ups']),
+      ex('Κάμψεις ποδιών', 'Leg Curls', 'Hamstrings & Glutes', 3, '10–12', 90, ['Seated leg curl', 'Lying leg curl', 'Single-leg cable curl']),
+      ex('Εκτάσεις τετρακέφαλων', 'Leg Extensions', 'Quads', 3, '12', 75, ['Single-leg extension', 'Sissy squat', 'Elevated split squat']),
+      ex('Hip Thrust', 'Hip Thrust', 'Hamstrings & Glutes', 3, '10', 90, ['Glute bridge', 'Smith hip thrust', 'Hip thrust machine', 'Cable kickback'], 'Optional exercise'),
+      ex('Άρσεις γαμπών Αλογάκι', 'Machine Calf Raises', 'Calves', 4, '15', 60, ['Seated calf raise', 'Calf press on leg press', 'Smith standing calf raise']),
+    ]},
+  ],
+  extras: [
+    { title: 'Core', subtitle: 'Pick 3–4, one from each group. After cardio, 2–3× a week.', groups: [
+      { name: 'Upper abs', items: [['Cable crunch', '3 × 12–15'], ['Machine crunch', '3 × 12–15'], ['Decline crunch', '3 × 12–15'], ['Weighted floor crunch', '3 × 15']] },
+      { name: 'Lower abs', items: [['Hanging leg raise', '3 × 10–15'], ["Captain's chair knee raise", '3 × 12–15'], ['Lying leg raise', '3 × 15'], ['Reverse crunch', '3 × 15']] },
+      { name: 'Obliques', items: [['Cable woodchopper', '3 × 12 / side'], ['Russian twist (plate)', '3 × 20'], ['Side plank', '3 × 30–45 s'], ['Bicycle crunch', '3 × 20']] },
+      { name: 'Stability', items: [['Plank', '3 × 45–60 s'], ['Ab wheel rollout', '3 × 8–12'], ['Dead bug', '3 × 10 / side'], ['Back extension', '3 × 12–15']] },
+    ]},
+    { title: 'Stretching', subtitle: 'Hold each 30–45 s, 2× per side. No bouncing.', groups: [
+      { name: 'Upper body', items: [['Doorway chest stretch', 'Chest, front delts'], ['Cross-body shoulder', 'Rear & side delts'], ['Overhead triceps', 'Triceps, lats'], ['Lat stretch on rack', 'Lats, upper back'], ["Child's pose", 'Back, shoulders'], ['Biceps wall stretch', 'Biceps, forearms']] },
+      { name: 'Lower body', items: [['Standing quad stretch', 'Quads'], ['Kneeling hip flexor', 'Hip flexors'], ['Seated hamstring', 'Hamstrings'], ['Pigeon stretch', 'Glutes, hips'], ['Butterfly stretch', 'Inner thighs'], ['Wall calf stretch', 'Calves']] },
+      { name: 'Mobility · before lifting', items: [['Cat-cow', 'Spine'], ['Thoracic rotation', 'Upper back'], ['Band pull-apart', 'Before push day'], ['Leg swings', 'Before leg day']] },
+    ]},
+  ],
+};
+
+const TEMPLATE = {
+  name: 'My Program',
+  author: 'Your name',
+  description: 'One line about the program',
+  days: [
+    { name: 'Day 1', title: 'Push', subtitle: 'Chest · Shoulders · Triceps', color: '#ff6b4a',
+      exercises: [
+        { name: 'Bench Press', local: 'Πιέσεις πάγκου', group: 'Chest', sets: 4, optionalSets: 1, reps: '8-10', rest: 150, alternatives: ['Smith bench press', 'Chest press machine'] },
+        { name: 'Lateral Raises', group: 'Shoulders', sets: 3, reps: '12-15', rest: 75, alternatives: ['Cable lateral raise'] }
+      ] },
+    { name: 'Day 2', title: 'Pull', color: '#3d8bfd',
+      exercises: [ { name: 'Pulldowns', group: 'Back', sets: 4, reps: '10' } ] }
+  ],
+  extras: [
+    { title: 'Core', subtitle: 'Optional', groups: [ { name: 'Abs', items: [['Plank', '3 × 60 s'], ['Cable crunch', '3 × 15']] } ] }
+  ]
+};
+const PALETTE = [C1, C2, C3, '#e8a317', '#9b6cf0', '#e0559b'];
+
+/* ---------- Storage ---------- */
+const KEY = 'repbook.v1';
+let storageOk = true;
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') return s; }
+  catch (e) { storageOk = false; }
+  return null;
+}
+let state = Object.assign({ programs: [], history: [], active: null }, load() || {});
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOk = false; } }
+
+/* ---------- Helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const app = document.getElementById('app');
+const programs = () => [BUILTIN, ...state.programs];
+const findProgram = id => programs().find(p => p.id === id);
+const fmtDate = t => new Date(t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const hexOk = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+const exKey = name => String(name).trim().toLowerCase();
+
+function lastFor(name) {
+  const k = exKey(name);
+  for (let i = state.history.length - 1; i >= 0; i--) {
+    const h = state.history[i];
+    const e = h.exercises.find(x => exKey(x.name) === k);
+    if (e && e.sets.length) return { date: h.date, sets: e.sets };
+  }
+  return null;
+}
+function lastDone(pid, di) {
+  for (let i = state.history.length - 1; i >= 0; i--) if (state.history[i].programId === pid && state.history[i].dayIndex === di) return state.history[i].date;
+  return null;
+}
+
+/* ---------- Validation for imported programs ---------- */
+function validate(obj) {
+  const errs = [];
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { errs: ['The file must contain one JSON object, starting with {.'] };
+  const out = { name: '', author: '', description: '', days: [], extras: [] };
+  if (typeof obj.name !== 'string' || !obj.name.trim()) errs.push('Add a "name" for the program.');
+  else out.name = obj.name.trim().slice(0, 80);
+  out.author = typeof obj.author === 'string' ? obj.author.slice(0, 60) : '';
+  out.description = typeof obj.description === 'string' ? obj.description.slice(0, 200) : '';
+  if (!Array.isArray(obj.days) || !obj.days.length) errs.push('Add a "days" list with at least one day.');
+  else obj.days.forEach((d, di) => {
+    const where = `Day ${di + 1}`;
+    if (!d || typeof d !== 'object') { errs.push(`${where} must be an object.`); return; }
+    const day = { name: typeof d.name === 'string' && d.name.trim() ? d.name.trim() : where,
+      title: typeof d.title === 'string' ? d.title : '', subtitle: typeof d.subtitle === 'string' ? d.subtitle : '',
+      color: hexOk(d.color) ? d.color : PALETTE[di % PALETTE.length], exercises: [] };
+    if (!Array.isArray(d.exercises) || !d.exercises.length) { errs.push(`${where}: add an "exercises" list.`); return; }
+    d.exercises.forEach((e, ei) => {
+      const w = `${where}, exercise ${ei + 1}`;
+      if (!e || typeof e !== 'object' || typeof e.name !== 'string' || !e.name.trim()) { errs.push(`${w}: needs a "name".`); return; }
+      const sets = Number(e.sets ?? 3), opt = Number(e.optionalSets ?? 0), rest = Number(e.rest ?? 90);
+      if (!Number.isInteger(sets) || sets < 1 || sets > 20) errs.push(`${w} (${e.name}): "sets" must be a whole number from 1 to 20.`);
+      if (!Number.isInteger(opt) || opt < 0 || opt > 5) errs.push(`${w} (${e.name}): "optionalSets" must be 0 to 5.`);
+      day.exercises.push({ name: e.name.trim().slice(0, 60), local: typeof e.local === 'string' ? e.local.slice(0, 60) : '',
+        group: typeof e.group === 'string' ? e.group.slice(0, 40) : '', sets, optionalSets: opt,
+        reps: String(e.reps ?? '10').slice(0, 20), rest: Number.isFinite(rest) && rest > 0 ? Math.min(rest, 600) : 90,
+        alternatives: Array.isArray(e.alternatives) ? e.alternatives.filter(a => typeof a === 'string').map(a => a.slice(0, 60)).slice(0, 8) : [],
+        note: typeof e.note === 'string' ? e.note.slice(0, 80) : '' });
+    });
+    out.days.push(day);
+  });
+  if (Array.isArray(obj.extras)) obj.extras.forEach(x => {
+    if (!x || typeof x.title !== 'string' || !Array.isArray(x.groups)) return;
+    out.extras.push({ title: x.title.slice(0, 40), subtitle: typeof x.subtitle === 'string' ? x.subtitle.slice(0, 120) : '',
+      groups: x.groups.filter(g => g && Array.isArray(g.items)).map(g => ({ name: String(g.name ?? '').slice(0, 40),
+        items: g.items.filter(i => Array.isArray(i) && i.length).map(i => [String(i[0]).slice(0, 60), String(i[1] ?? '').slice(0, 40)]) })) });
+  });
+  return { errs, program: out };
+}
+function exportable(p) {
+  const { id, builtin, ...rest } = p;
+  return JSON.stringify(rest, null, 2);
+}
+
+/* ---------- Views ---------- */
+let view = { name: 'home' };
+let ui = {};          // transient UI state (open swap lists, confirms, import messages)
+function go(v) { view = v; ui = {}; render(); window.scrollTo(0, 0); }
+
+function render() {
+  const v = view.name;
+  app.innerHTML = v === 'program' ? programView() : v === 'workout' ? workoutView() : v === 'extra' ? extraView()
+    : v === 'history' ? historyView() : v === 'add' ? addView() : v === 'export' ? exportView() : v === 'backup' ? backupView() : homeView();
+  renderNav();
+  renderTimer();
+}
+
+function homeView() {
+  let h = `<div class="top"><div class="eyebrow">Repbook</div><h1>Your programs</h1>
+    <div class="sub">Pick a program, start a day, log your sets.</div></div>`;
+  if (state.active) h += resumeCard();
+  if (!storageOk) h += `<div class="msg err">This browser is blocking storage, so progress will be lost when you close the page.</div>`;
+  h += `<div class="stack" style="margin-top:14px">`;
+  programs().forEach(p => {
+    const sessions = state.history.filter(x => x.programId === p.id).length;
+    h += `<button class="card daycard" style="--c:${p.days[0]?.color || C1}" onclick="go({name:'program',pid:'${p.id}'})">
+      <div style="min-width:0"><div class="t">${esc(p.name)}</div>
+      <div class="m">${p.days.length} days${p.author ? ' · by ' + esc(p.author) : ''}${sessions ? ' · ' + sessions + ' workouts logged' : ''}</div></div>
+      <span class="go">Open →</span></button>`;
+  });
+  h += `</div><div style="margin-top:14px"><button class="btn ghost wide" onclick="go({name:'add'})">+ Add a program from a JSON file</button></div>`;
+  return h;
+}
+
+function resumeCard() {
+  const a = state.active, p = findProgram(a.pid), d = p?.days[a.di];
+  if (!d) return '';
+  return `<div class="card resume" style="--c:${d.color}"><div style="flex:1"><b>Workout in progress</b>
+    <span class="sub">${esc(d.name)} · ${esc(d.subtitle || d.title)}</span></div>
+    <button class="btn primary" onclick="go({name:'workout'})">Resume</button></div>`;
+}
+
+function programView() {
+  const p = findProgram(view.pid);
+  if (!p) return homeView();
+  let h = `<div class="top"><button class="back" onclick="go({name:'home'})">← Programs</button>
+    <h1>${esc(p.name)}</h1>${p.description ? `<div class="sub">${esc(p.description)}</div>` : ''}</div>`;
+  if (state.active) h += resumeCard();
+  h += `<h2>Training days</h2><div class="stack">`;
+  p.days.forEach((d, di) => {
+    const last = lastDone(p.id, di);
+    const base = d.exercises.reduce((s, e) => s + e.sets, 0);
+    h += `<button class="card daycard" style="--c:${d.color}" onclick="startDay('${p.id}',${di})">
+      <div class="num">${di + 1}</div>
+      <div style="min-width:0"><div class="t">${esc(d.title || d.name)}</div>
+      <div class="m">${esc(d.subtitle)}${d.subtitle ? '<br>' : ''}${d.exercises.length} exercises · ${base} sets${last ? ' · last ' + fmtDate(last) : ''}</div></div>
+      <span class="go">Start</span></button>`;
+  });
+  h += `</div>`;
+  if (p.extras?.length) {
+    h += `<h2>Extras</h2><div class="stack">`;
+    p.extras.forEach((x, i) => h += `<button class="card daycard" style="--c:var(--muted)" onclick="go({name:'extra',pid:'${p.id}',i:${i}})">
+      <div style="min-width:0"><div class="t">${esc(x.title)}</div><div class="m">${esc(x.subtitle)}</div></div><span class="go">View</span></button>`);
+    h += `</div>`;
+  }
+  h += `<h2>Share</h2><div class="row"><button class="btn" onclick="go({name:'export',pid:'${p.id}'})">Get the JSON file</button>`;
+  if (!p.builtin) h += ui.confirmDel
+    ? `</div><div class="card confirm" style="margin-top:10px"><b>Delete “${esc(p.name)}”?</b><div class="sub">Your logged workouts stay in History.</div>
+       <div class="row" style="margin-top:10px"><button class="btn danger" onclick="delProgram('${p.id}')">Delete</button><button class="btn" onclick="ui.confirmDel=false;render()">Keep it</button></div></div>`
+    : `<button class="btn ghost" onclick="ui.confirmDel=true;render()">Delete program</button></div>`;
+  else h += `</div>`;
+  return h;
+}
+
+function extraView() {
+  const p = findProgram(view.pid), x = p?.extras?.[view.i];
+  if (!x) return homeView();
+  let h = `<div class="top"><button class="back" onclick="go({name:'program',pid:'${p.id}'})">← ${esc(p.name)}</button>
+    <h1>${esc(x.title)}</h1><div class="sub">${esc(x.subtitle)}</div></div>`;
+  x.groups.forEach(g => {
+    h += `<h2>${esc(g.name)}</h2><div class="card" style="padding-block:2px">`;
+    g.items.forEach(i => h += `<div class="li"><span><b>${esc(i[0])}</b></span><span>${esc(i[1])}</span></div>`);
+    h += `</div>`;
+  });
+  return h;
+}
+
+/* ---------- Workout ---------- */
+function startDay(pid, di) {
+  if (state.active && !(state.active.pid === pid && state.active.di === di)) {
+    ui.switchTo = { pid, di };
+    view = { name: 'workout' }; render(); window.scrollTo(0, 0); return;
+  }
+  if (!state.active) {
+    const d = findProgram(pid).days[di];
+    state.active = { pid, di, started: Date.now(), ex: d.exercises.map(e => ({ alt: null, sets: Array.from({ length: e.sets + e.optionalSets }, () => ({ w: '', r: '', done: false })) })) };
+    save();
+  }
+  go({ name: 'workout' });
+}
+
+function workoutView() {
+  const a = state.active;
+  if (!a) return homeView();
+  const p = findProgram(a.pid), d = p?.days[a.di];
+  if (!d) { state.active = null; save(); return homeView(); }
+  let h = '';
+  if (ui.switchTo) {
+    const nd = findProgram(ui.switchTo.pid).days[ui.switchTo.di];
+    h += `<div class="card confirm" style="margin-top:18px"><b>You already have a workout in progress.</b>
+      <div class="sub">${esc(d.name)} is still open. Finish it first, or discard it to start ${esc(nd.name)}.</div>
+      <div class="row" style="margin-top:10px"><button class="btn danger" onclick="discard(true)">Discard and start ${esc(nd.name)}</button>
+      <button class="btn" onclick="ui.switchTo=null;render()">Keep current</button></div></div>`;
+  }
+  h += `<div class="band" style="--c:${d.color}"><button class="back" onclick="go({name:'program',pid:'${p.id}'})">← ${esc(p.name)}</button>
+    <div class="eyebrow">${esc(d.name)}</div><h1>${esc(d.title || d.name)}</h1>${d.subtitle ? `<div class="sub">${esc(d.subtitle)}</div>` : ''}
+    <div class="progress"><i id="pbar"></i></div><div class="ptext" id="ptext"></div></div>`;
+  let group = null;
+  d.exercises.forEach((e, ei) => {
+    if (e.group && e.group !== group) { group = e.group; h += `<div class="grp" style="--c:${d.color}">${esc(group)}</div>`; }
+    h += exerciseCard(d, e, ei);
+  });
+  h += `<div style="margin-top:18px" class="stack">
+    <button class="btn primary wide" style="--c:${d.color}" onclick="finish()">Finish workout</button>
+    ${ui.confirmDiscard
+      ? `<div class="card confirm"><b>Discard this workout?</b><div class="sub">Nothing from it will be saved.</div>
+         <div class="row" style="margin-top:10px"><button class="btn danger" onclick="discard()">Discard</button><button class="btn" onclick="ui.confirmDiscard=false;render()">Keep going</button></div></div>`
+      : `<button class="btn ghost wide" onclick="ui.confirmDiscard=true;render()">Discard workout</button>`}
+    ${ui.finishMsg ? `<div class="msg err">${ui.finishMsg}</div>` : ''}</div>`;
+  setTimeout(updateProgress);
+  return h;
+}
+
+function exerciseCard(d, e, ei) {
+  const st = state.active.ex[ei];
+  const current = st.alt || e.name;
+  const last = lastFor(current);
+  const complete = st.sets.slice(0, e.sets).every(s => s.done);
+  let h = `<div class="card ex${complete ? ' complete' : ''}" id="ex${ei}" style="--c:${d.color};margin-bottom:8px">
+    <div class="exhead"><div class="n">${complete ? '✓' : ei + 1}</div>
+    <div class="exname"><b>${esc(e.local || e.name)}</b><span>${e.local && e.local !== e.name ? esc(e.name) : ''}${e.note ? (e.local && e.local !== e.name ? ' · ' : '') + esc(e.note) : ''}</span></div>
+    <div class="target">${e.sets}${e.optionalSets ? `<small>+${e.optionalSets}</small>` : ''} × ${esc(e.reps)}<div>rest ${fmtTime(e.rest)}</div></div></div>`;
+  if (st.alt) h += `<div class="using">Using <b>${esc(st.alt)}</b> instead</div>`;
+  h += `<div class="last">${last ? `Last time (${fmtDate(last.date)}): <b>${last.sets.map(s => `${s.w || '–'}×${s.r || '–'}`).join('  ')}</b>` : 'No previous log for this exercise yet.'}</div>`;
+  h += `<div class="sets">`;
+  st.sets.forEach((s, si) => {
+    const opt = si >= e.sets;
+    const ph = last?.sets[si];
+    h += `<div class="set${opt ? ' opt' : ''}"><span class="lbl">${opt ? 'Optional' : 'Set ' + (si + 1)}</span>
+      <span class="unit" data-u="kg"><input id="w-${ei}-${si}" inputmode="decimal" aria-label="Weight, set ${si + 1}" placeholder="${esc(ph?.w || '')}" value="${esc(s.w)}" oninput="setVal(${ei},${si},'w',this.value)"></span>
+      <span class="unit" data-u="reps"><input id="r-${ei}-${si}" inputmode="numeric" aria-label="Reps, set ${si + 1}" placeholder="${esc(ph?.r || String(e.reps).split(/[–-]/)[0])}" value="${esc(s.r)}" oninput="setVal(${ei},${si},'r',this.value)"></span>
+      <button class="chk${s.done ? ' on' : ''}" aria-label="Mark set ${si + 1} done" aria-pressed="${s.done}" onclick="toggleSet(${ei},${si})">✓</button></div>`;
+  });
+  h += `</div>`;
+  if (e.alternatives?.length) {
+    h += `<div class="swapbar">`;
+    if (ui.swap === ei) {
+      [e.name, ...e.alternatives].forEach((alt, ai) => {
+        const on = (ai === 0 && !st.alt) || st.alt === alt;
+        h += `<button class="chip${on ? ' on' : ''}" onclick="pickAlt(${ei},${ai})">${esc(ai === 0 ? (e.local || e.name) : alt)}</button>`;
+      });
+      h += `<button class="swapbtn" onclick="ui.swap=null;render()">Close</button>`;
+    } else h += `<button class="swapbtn" onclick="ui.swap=${ei};render()">⇄ Machine taken? Swap exercise</button>`;
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+
+function setVal(ei, si, k, v) { state.active.ex[ei].sets[si][k] = v.replace(',', '.').slice(0, 8); save(); }
+function toggleSet(ei, si) {
+  const s = state.active.ex[ei].sets[si];
+  // fill empty inputs from placeholders so a quick tap logs last time's numbers
+  if (!s.done) {
+    const w = document.getElementById(`w-${ei}-${si}`), r = document.getElementById(`r-${ei}-${si}`);
+    if (!s.w && w && /^[\d.]+$/.test(w.placeholder)) s.w = w.placeholder;
+    if (!s.r && r && /^\d+$/.test(r.placeholder)) s.r = r.placeholder;
+  }
+  s.done = !s.done; save();
+  const d = findProgram(state.active.pid).days[state.active.di];
+  if (s.done) startTimer(d.exercises[ei].rest, d.color);
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+function pickAlt(ei, ai) {
+  const e = findProgram(state.active.pid).days[state.active.di].exercises[ei];
+  state.active.ex[ei].alt = ai === 0 ? null : e.alternatives[ai - 1];
+  ui.swap = null; save(); const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+function updateProgress() {
+  const a = state.active; if (!a) return;
+  const d = findProgram(a.pid).days[a.di];
+  let done = 0, total = 0;
+  d.exercises.forEach((e, ei) => { total += e.sets; done += a.ex[ei].sets.slice(0, e.sets).filter(s => s.done).length; });
+  const bar = document.getElementById('pbar'), t = document.getElementById('ptext');
+  if (bar) bar.style.width = (total ? done / total * 100 : 0) + '%';
+  if (t) t.textContent = `${done} of ${total} sets done · started ${new Date(a.started).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+}
+function finish() {
+  const a = state.active, p = findProgram(a.pid), d = p.days[a.di];
+  const exercises = d.exercises.map((e, ei) => ({
+    name: a.ex[ei].alt || e.name, local: a.ex[ei].alt ? '' : e.local,
+    sets: a.ex[ei].sets.filter(s => s.done || s.w || s.r).map(s => ({ w: s.w, r: s.r })),
+  })).filter(x => x.sets.length);
+  if (!exercises.length) { ui.finishMsg = 'Nothing is logged yet. Tick at least one set, or discard the workout.'; render(); return; }
+  state.history.push({ date: Date.now(), started: a.started, programId: p.id, programName: p.name, dayIndex: a.di, dayName: d.name, dayTitle: d.subtitle || d.title, color: d.color, exercises });
+  state.active = null; stopTimer(); save();
+  go({ name: 'history', justSaved: true });
+}
+function discard(thenStart) {
+  const next = ui.switchTo;
+  state.active = null; stopTimer(); save();
+  if (thenStart && next) { startDay(next.pid, next.di); return; }
+  go({ name: 'home' });
+}
+
+/* ---------- Rest timer ---------- */
+let timer = null;
+function startTimer(sec, color) { stopTimer(); timer = { end: Date.now() + sec * 1000, color, id: setInterval(renderTimer, 250) }; renderTimer(); }
+function stopTimer() { if (timer) clearInterval(timer.id); timer = null; renderTimer(); }
+function addTime(s) { if (timer) { timer.end = Math.max(Date.now(), timer.end) + s * 1000; renderTimer(); } }
+function renderTimer() {
+  const el = document.getElementById('timer');
+  if (!timer || view.name !== 'workout') { el.hidden = true; return; }
+  const left = Math.max(0, Math.ceil((timer.end - Date.now()) / 1000));
+  el.hidden = false;
+  el.className = 'timer' + (left === 0 ? ' done' : '');
+  el.innerHTML = `<div class="in"><span class="clock">${fmtTime(left)}</span><span class="lbl">${left ? 'Rest' : 'Rest over. Next set!'}</span>
+    <button onclick="addTime(15)">+15 s</button><button onclick="stopTimer()">${left ? 'Skip' : 'Close'}</button></div>`;
+  if (left === 0 && !timer.buzzed) { timer.buzzed = true; try { navigator.vibrate?.(300); } catch (e) {} }
+}
+
+/* ---------- History ---------- */
+function historyView() {
+  let h = `<div class="top"><div class="eyebrow">Progress</div><h1>History</h1></div>`;
+  if (view.justSaved) h += `<div class="msg ok" style="margin-bottom:12px"><b>Workout saved.</b> Next time, your numbers from today show up as hints.</div>`;
+  if (!state.history.length) return h + `<div class="card empty"><b>No workouts yet</b>Start a day from your program and tap Finish workout when you're done. It will show up here.</div>`;
+  h += `<div style="margin-bottom:12px"><button class="btn ghost wide" onclick="go({name:'backup'})">Back up my data</button></div>`;
+  h += `<div class="stack">`;
+  [...state.history].reverse().forEach(w => {
+    const sets = w.exercises.reduce((s, e) => s + e.sets.length, 0);
+    const vol = w.exercises.reduce((s, e) => s + e.sets.reduce((t, x) => t + (parseFloat(x.w) || 0) * (parseInt(x.r) || 0), 0), 0);
+    const mins = w.started ? Math.round((w.date - w.started) / 60000) : null;
+    h += `<details class="card hist" style="--c:${hexOk(w.color) ? w.color : C1}"><summary><span class="dot"></span>
+      <div style="min-width:0"><b>${esc(w.dayName)} · ${esc(w.dayTitle || '')}</b><div class="meta">${fmtDate(w.date)} · ${esc(w.programName)}${mins ? ' · ' + mins + ' min' : ''}</div></div>
+      <div class="vol">${Math.round(vol).toLocaleString()} kg<small>${sets} sets</small></div></summary>
+      <div class="detail">${w.exercises.map(e => `<div class="li"><span>${esc(e.local || e.name)}</span><span>${e.sets.map(s => `${esc(s.w || '–')}×${esc(s.r || '–')}`).join('  ')}</span></div>`).join('')}</div></details>`;
+  });
+  return h + `</div>`;
+}
+
+/* ---------- Add / export ---------- */
+function addView() {
+  let h = `<div class="top"><button class="back" onclick="go({name:'home'})">← Programs</button><h1>Add a program</h1>
+    <div class="sub">Load a JSON file from a friend, or paste the text.</div></div><div class="stack">
+    <label class="file card" for="file">Choose a .json file<input type="file" id="file" accept=".json,application/json,text/plain" onchange="readFile(this)"></label>
+    <div class="card"><label for="paste" style="font-weight:700;display:block;margin-bottom:8px">Or paste the JSON here</label>
+    <textarea id="paste" spellcheck="false" placeholder='{ "name": "My Program", "days": [ ... ] }'>${esc(ui.text || '')}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn primary" onclick="importText(document.getElementById('paste').value)">Add program</button>
+    <button class="btn" onclick="ui.text=JSON.stringify(TEMPLATE,null,2);ui.msg=null;render()">Load an example</button></div></div>`;
+  if (ui.msg) h += ui.msg;
+  h += `<div class="card help"><b style="color:var(--fg)">How the file works</b><br>
+    A program has a <code>name</code> and a list of <code>days</code>. Each day has a list of <code>exercises</code>.
+    Each exercise needs a <code>name</code>. You can also give it <code>sets</code>, <code>optionalSets</code>, <code>reps</code>,
+    <code>rest</code> (seconds), a <code>group</code> such as "Chest", a <code>local</code> name in your language, and a list of
+    <code>alternatives</code>. A day can have a <code>color</code> like <code>"#3d8bfd"</code>.
+    Tap <b>Load an example</b> to see a full file.</div></div>`;
+  return h;
+}
+function readFile(input) {
+  const f = input.files?.[0]; if (!f) return;
+  if (f.size > 500000) { ui.msg = `<div class="msg err">That file is too big. A program file is usually under 50 KB.</div>`; render(); return; }
+  const r = new FileReader();
+  r.onload = () => { ui.text = String(r.result); importText(ui.text); };
+  r.onerror = () => { ui.msg = `<div class="msg err">The file could not be read. Try pasting its text instead.</div>`; render(); };
+  r.readAsText(f);
+}
+function importText(text) {
+  ui.text = text;
+  let obj;
+  try { obj = JSON.parse(text); }
+  catch (e) { ui.msg = `<div class="msg err"><b>This isn't valid JSON.</b> ${esc(e.message)}. Check for a missing comma or quote.</div>`; render(); return; }
+  const { errs, program } = validate(obj);
+  if (errs.length) { ui.msg = `<div class="msg err"><b>Fix these and try again:</b><ul>${errs.slice(0, 8).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`; render(); return; }
+  program.id = 'p' + Date.now().toString(36);
+  state.programs.push(program); save();
+  go({ name: 'program', pid: program.id });
+}
+function exportView() {
+  const p = findProgram(view.pid);
+  if (!p) return homeView();
+  return `<div class="top"><button class="back" onclick="go({name:'program',pid:'${p.id}'})">← ${esc(p.name)}</button><h1>Share this program</h1>
+    <div class="sub">Copy the text and send it to a friend. They paste it into Add a program, or save it as a .json file.</div></div>
+    <div class="card"><textarea id="exp" readonly spellcheck="false">${esc(exportable(p))}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn primary" onclick="copyExport(this)">Copy</button></div></div>`;
+}
+function copyExport(btn) {
+  const ta = document.getElementById('exp');
+  const fallback = () => { ta.focus(); ta.select(); btn.textContent = 'Selected. Copy it from the menu'; };
+  try { navigator.clipboard.writeText(ta.value).then(() => btn.textContent = 'Copied', fallback); } catch (e) { fallback(); }
+}
+function delProgram(id) { state.programs = state.programs.filter(p => p.id !== id); if (state.active?.pid === id) state.active = null; save(); go({ name: 'home' }); }
+
+function backupView() {
+  const data = { format: 'repbook-backup', version: 1, exportedAt: new Date().toISOString(), programs: state.programs, history: state.history };
+  return `<div class="top"><button class="back" onclick="go({name:'history'})">← History</button><h1>Back up my data</h1>
+    <div class="sub">${state.history.length} workouts and ${state.programs.length} imported programs. Copy the text and save it somewhere safe, for example in a note or an email to yourself. The Android version of Repbook can import it.</div></div>
+    <div class="card"><textarea id="exp" readonly spellcheck="false">${esc(JSON.stringify(data, null, 2))}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn primary" onclick="copyExport(this)">Copy</button></div></div>`;
+}
+
+/* ---------- Nav ---------- */
+const ICONS = {
+  train: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>',
+  history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>',
+  add: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+};
+function renderNav() {
+  const tab = view.name === 'history' ? 'history' : view.name === 'add' ? 'add' : 'train';
+  const b = (id, label, target) => `<button class="${tab === id ? 'on' : ''}" onclick="${target}">${ICONS[id]}${label}</button>`;
+  document.getElementById('nav').innerHTML =
+    b('train', state.active ? 'Workout' : 'Train', state.active ? "go({name:'workout'})" : "go({name:'home'})") +
+    b('history', 'History', "go({name:'history'})") + b('add', 'Add program', "go({name:'add'})");
+}
+
+render();
+</script>
