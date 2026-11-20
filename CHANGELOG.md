@@ -4,5 +4,16 @@ All notable changes to Repbook for Android. Newest first. Agents: add a line und
 
 ## Unreleased
 
+- M0: project setup on the Android Studio template, latest stable libraries, CI workflow, README.
+- M1: program model and validator with the same rules and messages as the web app.
+- M2: Room database, repositories, bundled program sync, settings in DataStore.
+- M3: design system: colors, bundled Manrope and JetBrains Mono fonts, shared components.
+- M4: Programs, Program and Extra screens, bottom bar with a back stack per tab.
+- M5: Workout screen with hints, tick-to-fill, swaps, "last time", rest timer with notification.
+- M6: History with volume, duration, expandable sets and delete.
+- M7: Add a program from a file or pasted JSON; share and delete programs.
+- M8: Backup export (version 2) and import of web app (version 1) and Android backups.
+- M9: Settings screen, adaptive app icon, accessibility labels, release signing setup.
+
 - Project kit created: spec, architecture, design, build plan and reference web app.
 - MIT License and commit rules added.

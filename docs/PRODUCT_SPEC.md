@@ -82,7 +82,7 @@ The extra's title and subtitle, then one section per group with rows of "name �
 - Title "History", eyebrow "Progress". "Workout saved" banner right after finishing.
 - Newest first. Each card: a color bar, "Day 2 · Back · Biceps · Rear/Side Delts", "Tue, Nov 17 · program name · 72 min", and on the right the total volume (Σ weight × reps, rounded, with thousands separators) and the set count.
 - Tap to expand: one row per exercise with its sets as "55×10 55×10 55×9".
-- Long-press or a menu: **Delete workout**, with confirmation.
+- Long-press or the ⋮ menu: **Delete workout**, with inline confirmation ("Delete this workout? It will be removed from History. This can't be undone.").
 - Empty state: "No workouts yet. Start a day from your program and tap Finish workout when you're done. It will show up here."
 
 ### 6. Add program (from Settings, and from the Programs button)
@@ -97,7 +97,7 @@ The extra's title and subtitle, then one section per group with rows of "name �
 
 - **Add a program**
 - **Back up my data**: exports `docs/BACKUP_FORMAT.md` version 2 through the share sheet or "Save to file" (system file creator), plus a Copy button.
-- **Import backup**: from a file or pasted text. Accepts version 1 (the web app) and version 2. Shows "Imported X workouts and Y programs. Skipped Z already in Repbook."
+- **Import backup**: from a file or pasted text. Accepts version 1 (the web app) and version 2. Shows "Imported X workouts and Y programs. Skipped Z already in Repbook." (Z counts workouts and programs.) A file that isn't a backup shows "This isn't a Repbook backup file."; a newer version shows "This backup is from a newer version of Repbook. Update the app and try again."
 - **Keep screen on during workouts**: on/off.
 - **Theme**: system / light / dark.
 - **About**: version name.

@@ -10,6 +10,6 @@ Feature request: $ARGUMENTS
 4. If the database changes: bump the Room version, write a Migration and a migration test, commit the exported schema. Never lose existing data.
 5. Implement it, following the architecture rules. Add previews for new UI.
 6. Add tests for the logic and, for a user flow, a Compose UI test.
-7. Run `./gradlew spotlessApply lint testDebugUnitTest assembleDebug` and fix everything.
+7. Run `./gradlew lint testDebugUnitTest assembleDebug` and fix everything.
 8. Add a CHANGELOG line, and a DECISIONS entry if you added a library or pattern.
 9. Commit with a clear message and summarize the change for the owner in plain words.

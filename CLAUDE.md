@@ -19,24 +19,25 @@ Use the newest **stable** versions. Never use alpha or beta versions unless a de
 - Kotlin, with the Kotlin support built into the Android Gradle Plugin (AGP 9+).
 - Jetpack Compose with Material 3, using the Compose BOM.
 - Navigation 3 (`androidx.navigation3`) with type-safe `@Serializable` keys. If Navigation 3 isn't stable when you start, use type-safe Navigation Compose and record it in DECISIONS.
-- Hilt for dependency injection, with KSP.
+- No DI framework: `AppContainer` builds everything with plain constructors, and screens use `appViewModel { … }` (see DECISIONS).
 - Room for the database, with KSP and exported schemas.
 - DataStore (Preferences) for settings.
 - kotlinx.serialization for all JSON (programs, backups, navigation keys).
 - Coroutines and Flow. State goes to the UI as `StateFlow<UiState>`.
 - Testing: JUnit, kotlinx-coroutines-test, Turbine, Room in-memory tests, Compose UI tests.
-- Formatting: Spotless with ktlint. Android Lint must pass with no new warnings.
+- Formatting: official Kotlin style (Android Studio → Reformat Code). Android Lint must pass with no new warnings.
 
 All versions live in `gradle/libs.versions.toml`. Never hard-code a version in a build file.
 
 ## Architecture rules (summary; details in docs/ARCHITECTURE.md)
 
-- Single `:app` module, organized by feature: `core/model`, `core/data`, `core/database`, `core/designsystem`, `feature/<name>`. Only split into Gradle modules when the decision log says so.
+- Single `:app` module, organized by feature: `core/model`, `core/data`, `core/database`, `core/designsystem`, `feature/<name>`.
+- Keep it simple. The owner wants code a person can read: plain classes and functions, no extra layers (no use-case classes, no mappers for every layer, no interfaces with one implementation). Only split into Gradle modules when the decision log says so.
 - Unidirectional data flow: Screen → ViewModel (`StateFlow<UiState>`, plus functions for user actions) → Repository → Room/DataStore/assets.
 - Composables are stateless where possible: the screen composable takes `uiState` and lambdas. Every screen has a `@Preview` for light and dark mode.
 - No business logic in composables. Parsing, validation and calculations live in plain Kotlin classes with unit tests.
 - Weights are stored as `Double` kilograms and reps as `Int`. Format them only in the UI.
-- Times are epoch milliseconds (`Long`) in the database and `kotlin.time.Instant` in the domain.
+- Times are epoch milliseconds (`Long`) everywhere; day colors are hex text ("#ff6b4a"). Format both only in the UI.
 
 ## Rules for keeping user data safe
 
@@ -79,7 +80,6 @@ The project is open source under the **MIT License** (`LICENSE`). Anyone may use
 ## Commands
 
 ```bash
-./gradlew spotlessApply          # format
 ./gradlew lint                   # Android Lint
 ./gradlew testDebugUnitTest      # unit tests (domain, data, migrations via Robolectric if used)
 ./gradlew connectedDebugAndroidTest   # UI tests; needs an emulator or phone
