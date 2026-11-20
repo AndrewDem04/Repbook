@@ -3,7 +3,7 @@
 ## Package layout (single `:app` module)
 
 ```
-com.example.repbook/
+com.andreas.repbook/
 ├── RepbookApp.kt                 Application: creates AppContainer, syncs bundled programs
 ├── AppContainer.kt               builds the database, repositories and services (plain constructors)
 ├── MainActivity.kt               edge-to-edge, theme, RepbookNavigation

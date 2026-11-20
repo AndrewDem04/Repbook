@@ -56,3 +56,6 @@ Manrope and JetBrains Mono, as variable fonts from Google Fonts (`res/font`). Bo
 
 ## 2026-11-20: Rest timer notification via AlarmManager
 **Why:** a notification at the end of the rest while the app is in the background, without a foreground service. Uses an exact alarm when the system allows it (`SCHEDULE_EXACT_ALARM`), otherwise an inexact one that may arrive a little late. The on-screen timer always shows the right time because it is calculated from the stored end timestamp.
+
+## 2026-11-21: Package name `com.andreas.repbook`
+**Why:** `com.example.*` is a template placeholder. The application ID can never change after the app is installed with data on a phone, so it was set to a name the owner owns before the first release.

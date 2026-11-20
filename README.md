@@ -26,7 +26,7 @@ Release builds and signing: see [`docs/RELEASE.md`](docs/RELEASE.md).
 
 ## How the code is organized
 
-- `app/src/main/java/com/example/repbook/`
+- `app/src/main/java/com/andreas/repbook/`
   - `core/` — the model, the database, repositories, program and backup files, the rest timer, and the design system
   - `feature/` — one folder per screen: Programs, Workout, History, Add program, Backup, Settings
   - `navigation/` — the bottom bar and which screen is shown

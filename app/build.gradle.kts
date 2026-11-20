@@ -9,13 +9,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.repbook"
+    namespace = "com.andreas.repbook"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.example.repbook"
+        applicationId = "com.andreas.repbook"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
