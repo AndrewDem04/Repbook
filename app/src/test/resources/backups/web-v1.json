@@ -1,0 +1,47 @@
+{
+  "format": "repbook-backup",
+  "version": 1,
+  "exportedAt": "2026-11-20T21:00:00.000Z",
+  "programs": [
+    {
+      "id": "pmabc123",
+      "name": "Friend's Push Pull",
+      "author": "Nikos",
+      "description": "",
+      "days": [
+        { "name": "Day 1", "title": "Push", "subtitle": "", "color": "#ff6b4a",
+          "exercises": [ { "name": "Bench Press", "local": "", "group": "Chest", "sets": 4, "optionalSets": 0, "reps": "8", "rest": 120, "alternatives": [], "note": "" } ] }
+      ],
+      "extras": []
+    }
+  ],
+  "history": [
+    {
+      "date": 1795208323000,
+      "started": 1795204000000,
+      "programId": "builtin",
+      "programName": "3-Day Aesthetic Split",
+      "dayIndex": 0,
+      "dayName": "Day 1",
+      "dayTitle": "Chest · Triceps · Shoulders",
+      "color": "#ff6b4a",
+      "exercises": [
+        { "name": "Flyes", "local": "Ανοίγματα", "sets": [ { "w": "14", "r": "10" }, { "w": "14", "r": "10" }, { "w": "12,5", "r": "9" }, { "w": "12", "r": "" }, { "w": "10", "r": "12" } ] },
+        { "name": "Pec deck", "local": "", "sets": [ { "w": "40", "r": "12" } ] }
+      ]
+    },
+    {
+      "date": 1795400000000,
+      "programId": "pmabc123",
+      "programName": "Friend's Push Pull",
+      "dayIndex": 0,
+      "dayName": "Day 1",
+      "dayTitle": "Push",
+      "color": "not-a-color",
+      "exercises": [
+        { "name": "Bench Press", "local": "", "sets": [ { "w": "60", "r": "8" } ] },
+        { "name": "Dips", "sets": [ { "w": "", "r": "10" }, { "w": "", "r": "9" } ] }
+      ]
+    }
+  ]
+}

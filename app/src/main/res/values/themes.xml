@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.Repbook" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Only used before Compose draws; the real theme is RepbookTheme. -->
+    <style name="Theme.Repbook" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background_light</item>
+    </style>
 </resources>

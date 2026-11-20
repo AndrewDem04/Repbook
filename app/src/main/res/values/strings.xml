@@ -1,3 +1,154 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Repbook</string>
+
+    <!-- Common. Strings with &lt;b> are read with AnnotatedString.fromHtml (see htmlString()). -->
+    <string name="something_went_wrong">Something went wrong. Your data is safe.</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="back_to">← %1$s</string>
+    <string name="not_json">This isn\'t valid JSON.</string>
+    <string name="not_json_detail">%1$s. Check for a missing comma or quote.</string>
+    <string name="file_too_big">That file is too big. A program file is usually under 50 KB.</string>
+    <string name="file_unreadable">The file could not be read. Try pasting its text instead.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_train">Train</string>
+    <string name="tab_workout">Workout</string>
+    <string name="tab_history">History</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Programs -->
+    <string name="programs_eyebrow">Repbook</string>
+    <string name="programs_title">Your programs</string>
+    <string name="programs_subtitle">Pick a program, start a day, log your sets.</string>
+    <string name="programs_add">+ Add a program from a JSON file</string>
+    <string name="program_open">Open →</string>
+    <plurals name="program_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="program_by">by %1$s</string>
+    <plurals name="program_workouts_logged">
+        <item quantity="one">%1$d workout logged</item>
+        <item quantity="other">%1$d workouts logged</item>
+    </plurals>
+    <string name="resume_title">Workout in progress</string>
+    <string name="resume">Resume</string>
+
+    <!-- Program -->
+    <string name="programs_back">← Programs</string>
+    <string name="training_days">Training days</string>
+    <plurals name="exercise_count">
+        <item quantity="one">%1$d exercise</item>
+        <item quantity="other">%1$d exercises</item>
+    </plurals>
+    <plurals name="set_count">
+        <item quantity="one">%1$d set</item>
+        <item quantity="other">%1$d sets</item>
+    </plurals>
+    <string name="day_last">last %1$s</string>
+    <string name="start">Start</string>
+    <string name="extras">Extras</string>
+    <string name="view">View</string>
+    <string name="share">Share</string>
+    <string name="share_program">Share program</string>
+    <string name="copy_json">Copy JSON</string>
+    <string name="delete_program">Delete program</string>
+    <string name="delete_program_question">Delete “%1$s”?</string>
+    <string name="delete_program_detail">Your logged workouts stay in History.</string>
+    <string name="keep_it">Keep it</string>
+    <string name="already_in_progress_title">You already have a workout in progress</string>
+    <string name="already_in_progress_detail">%1$s is still open. Finish it first, or discard it to start %2$s.</string>
+    <string name="discard_and_start">Discard and start %1$s</string>
+    <string name="keep_current">Keep current</string>
+
+    <!-- Workout -->
+    <string name="progress_text" tools:ignore="PluralsCandidate">%1$d of %2$d sets done · started %3$s</string>
+    <string name="target_rest">rest %1$s</string>
+    <string name="using_instead">Using &lt;b>%1$s&lt;/b> instead</string>
+    <string name="last_time">Last time (%1$s): </string>
+    <string name="no_last_time">No previous log for this exercise yet.</string>
+    <string name="set_label">Set %1$d</string>
+    <string name="optional_label">Optional</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_reps">reps</string>
+    <string name="swap_exercise">⇄ Machine taken? Swap exercise</string>
+    <string name="close">Close</string>
+    <string name="finish_workout">Finish workout</string>
+    <string name="discard_workout">Discard workout</string>
+    <string name="discard_question">Discard this workout?</string>
+    <string name="discard_detail">Nothing from it will be saved.</string>
+    <string name="discard">Discard</string>
+    <string name="keep_going">Keep going</string>
+    <string name="nothing_logged">Nothing is logged yet. Tick at least one set, or discard the workout.</string>
+    <string name="no_workout">No workout in progress.</string>
+    <string name="cd_weight">Weight, set %1$d, kilograms</string>
+    <string name="cd_reps">Reps, set %1$d</string>
+    <string name="cd_set_row">%1$s, %2$s kilograms, %3$s reps, %4$s</string>
+    <string name="cd_done">done</string>
+    <string name="cd_not_done">not done</string>
+
+    <!-- Rest timer -->
+    <string name="rest">Rest</string>
+    <string name="rest_over">Rest over. Next set!</string>
+    <string name="rest_add_15">+15 s</string>
+    <string name="rest_skip">Skip</string>
+    <string name="rest_channel_name">Rest timer</string>
+
+    <!-- History -->
+    <string name="history_eyebrow">Progress</string>
+    <string name="history_title">History</string>
+    <string name="workout_saved">&lt;b>Workout saved.&lt;/b> Next time, your numbers from today show up as hints.</string>
+    <string name="history_empty_title">No workouts yet</string>
+    <string name="history_empty_text">Start a day from your program and tap Finish workout when you\'re done. It will show up here.</string>
+    <string name="history_minutes">%1$d min</string>
+    <string name="history_volume">%1$s kg</string>
+    <string name="delete_workout">Delete workout</string>
+    <string name="delete_workout_question">Delete this workout?</string>
+    <string name="delete_workout_detail">It will be removed from History. This can\'t be undone.</string>
+    <string name="cd_workout_menu">More options</string>
+
+    <!-- Add program -->
+    <string name="add_program_title">Add a program</string>
+    <string name="add_program_subtitle">Load a JSON file from a friend, or paste the text.</string>
+    <string name="choose_json_file">Choose a .json file</string>
+    <string name="paste_json_label">Or paste the JSON here</string>
+    <string name="add_program">Add program</string>
+    <string name="load_example">Load an example</string>
+    <string name="fix_these">Fix these and try again:</string>
+    <string name="help_title">How the file works</string>
+    <string name="help_text">A program has a &lt;b>name&lt;/b> and a list of &lt;b>days&lt;/b>. Each day has a list of &lt;b>exercises&lt;/b>. Each exercise needs a &lt;b>name&lt;/b>. You can also give it &lt;b>sets&lt;/b>, &lt;b>optionalSets&lt;/b>, &lt;b>reps&lt;/b>, &lt;b>rest&lt;/b> (seconds), a &lt;b>group&lt;/b> such as \"Chest\", a &lt;b>local&lt;/b> name in your language, and a list of &lt;b>alternatives&lt;/b>. A day can have a &lt;b>color&lt;/b> like \"#3d8bfd\". Tap &lt;b>Load an example&lt;/b> to see a full file.</string>
+
+    <!-- Settings -->
+    <string name="settings_eyebrow">Repbook</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_programs">Programs</string>
+    <string name="settings_add_program">Add a program</string>
+    <string name="settings_data">Your data</string>
+    <string name="settings_backup">Back up my data</string>
+    <string name="settings_import_backup">Import backup</string>
+    <string name="settings_preferences">Preferences</string>
+    <string name="settings_keep_screen_on">Keep screen on during workouts</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_license">Open source under the MIT License.</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Back up my data</string>
+    <string name="backup_subtitle">Save the file somewhere safe, for example in your email or cloud storage. Repbook can import it again on any phone.</string>
+    <string name="backup_share">Share</string>
+    <string name="backup_save">Save to file</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="import_title">Import backup</string>
+    <string name="import_subtitle">Import a backup from the Repbook web app or from this app. Nothing you already have is changed or deleted.</string>
+    <string name="import_choose_file">Choose a backup file</string>
+    <string name="import_paste_label">Or paste the backup text here</string>
+    <string name="import_button">Import</string>
+    <string name="import_done" tools:ignore="PluralsCandidate">Imported %1$d workouts and %2$d programs. Skipped %3$d already in Repbook.</string>
 </resources>
