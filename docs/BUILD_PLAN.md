@@ -36,7 +36,7 @@ Boxes marked **(on phone)** need a real phone or emulator; they can't be checked
 - [x] Navigation with bottom bar and back stack per tab.
 - [x] Programs list, Resume card, Program screen, day cards with the last date, Extras screen.
 - [x] Starting a day while one is active shows the dialog.
-- [x] Previews and a UI test: fresh install shows the bundled program. (Test written; **run it on a phone** with `./gradlew connectedDebugAndroidTest`.)
+- [x] Previews and a UI test: fresh install shows the bundled program. (Passes on a OnePlus CPH2653, Android 16.)
 
 ## M5. Workout screen
 - [x] Band with progress, group headings, exercise cards, set rows, hints, tick-to-fill.
@@ -45,7 +45,7 @@ Boxes marked **(on phone)** need a real phone or emulator; they can't be checked
 - [x] Keep screen on (setting).
 - [x] Finish and discard with inline confirmation and the "nothing logged" message.
 - [ ] **(on phone)** Survives process death: test with "Don't keep activities" and `adb shell am kill`. Every change is saved to the database immediately, so it should; this still needs checking on a phone.
-- [x] UI test: start Day 1 → log 2 sets → swap exercise 2 → finish → History shows it. (Test written; **run it on a phone**.)
+- [x] UI test: start Day 1 → log 2 sets → swap exercise 2 → finish → History shows it. (Passes on a OnePlus CPH2653, Android 16.)
 
 ## M6. History
 - [x] Cards newest first, volume, set count and duration; expand to see sets; delete with confirmation; empty state; "Workout saved" banner.

@@ -59,3 +59,6 @@ Manrope and JetBrains Mono, as variable fonts from Google Fonts (`res/font`). Bo
 
 ## 2026-11-21: Package name `com.andreas.repbook`
 **Why:** `com.example.*` is a template placeholder. The application ID can never change after the app is installed with data on a phone, so it was set to a name the owner owns before the first release.
+
+## 2026-11-21: UI Automator in UI tests
+**Why:** the workout UI test starts the rest timer, which asks for the notification permission. Granting it from the test (`grantRuntimePermission`, `pm grant`) is refused on OnePlus/Oppo/Xiaomi phones unless a developer setting is changed. The test taps "Allow" on the system dialog with UI Automator instead, like a user would, which works on every phone. Test-only dependency (`androidTestImplementation`), Apache-2.0.

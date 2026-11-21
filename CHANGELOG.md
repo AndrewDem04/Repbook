@@ -5,6 +5,7 @@ All notable changes to Repbook for Android. Newest first. Agents: add a line und
 ## Unreleased
 
 - Package name and application ID changed from `com.example.repbook` to `com.andreas.repbook` (before the first release, so no installed data is affected).
+- UI tests run on a real phone: the test taps "Allow" on the notification permission dialog (UI Automator, test only), because some phones refuse to grant it from a test.
 - M0: project setup on the Android Studio template, latest stable libraries, CI workflow, README.
 - M1: program model and validator with the same rules and messages as the web app.
 - M2: Room database, repositories, bundled program sync, settings in DataStore.
