@@ -45,6 +45,8 @@ data class WorkoutUiState(
 
 /** Everything the workout screen shows, already worked out. */
 data class WorkoutUi(
+    /** The workout's database id. A new workout gets a new id. */
+    val id: Long,
     val programId: String,
     val programName: String,
     val dayName: String,
@@ -146,6 +148,7 @@ class WorkoutViewModel(
     private suspend fun buildWorkoutUi(workout: Workout, day: Day?): WorkoutUi {
         val (done, total) = WorkoutMath.progress(workout)
         return WorkoutUi(
+            id = workout.id,
             programId = workout.programId,
             programName = workout.programName,
             dayName = workout.dayName,

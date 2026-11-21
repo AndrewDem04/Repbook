@@ -21,11 +21,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -132,8 +134,14 @@ fun WorkoutScreen(uiState: WorkoutUiState, actions: WorkoutActions) {
     }
     val dayColor = hexColor(workout.color)
 
+    // One scroll position per workout. All workouts share the same screen, and its saved state can
+    // outlive a finished workout; without the key, a new workout could open where the last one
+    // was scrolled to (at the bottom, by the Finish button) instead of at the top.
+    val listState = key(workout.id) { rememberLazyListState() }
+
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             // Extra room at the bottom so the rest bar never covers the last buttons.
             contentPadding = PaddingValues(bottom = if (uiState.restEndsAt != null) 110.dp else 32.dp),
@@ -244,7 +252,7 @@ private fun FinishAndDiscard(uiState: WorkoutUiState, dayColor: Color, actions: 
 // ---- Previews ----
 
 private val previewWorkout = WorkoutUi(
-    programId = "p", programName = "3-Day Aesthetic Split", dayName = "Day 1",
+    id = 1, programId = "p", programName = "3-Day Aesthetic Split", dayName = "Day 1",
     title = "Στήθος · Τρικέφαλοι · Ώμοι", subtitle = "Chest · Triceps · Shoulders", color = "#ff6b4a",
     startedAt = 1_763_050_000_000L, doneSets = 2, totalSets = 25,
     exercises = listOf(
