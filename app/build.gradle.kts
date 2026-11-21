@@ -42,9 +42,10 @@ android {
     buildTypes {
         release {
             if (keystoreFile.exists()) signingConfig = signingConfigs.getByName("release")
+            // R8 shrinks the whole app. The template's packageScope (libraries only) produced
+            // a release build that crashed on start (IllegalAccessError in kotlinx.coroutines).
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }

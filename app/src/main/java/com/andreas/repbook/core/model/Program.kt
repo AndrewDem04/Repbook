@@ -77,7 +77,7 @@ data class ExtraItem(
     val detail: String = "",
 )
 
-private object ExtraItemSerializer : KSerializer<ExtraItem> {
+internal object ExtraItemSerializer : KSerializer<ExtraItem> {
     private val listSerializer = ListSerializer(String.serializer())
     override val descriptor: SerialDescriptor = listSerializer.descriptor
 

@@ -62,3 +62,9 @@ Manrope and JetBrains Mono, as variable fonts from Google Fonts (`res/font`). Bo
 
 ## 2026-11-21: UI Automator in UI tests
 **Why:** the workout UI test starts the rest timer, which asks for the notification permission. Granting it from the test (`grantRuntimePermission`, `pm grant`) is refused on OnePlus/Oppo/Xiaomi phones unless a developer setting is changed. The test taps "Allow" on the system dialog with UI Automator instead, like a user would, which works on every phone. Test-only dependency (`androidTestImplementation`), Apache-2.0.
+
+## 2026-11-21: R8 optimizes the whole app
+**Why:** the Android Studio template limited R8 to libraries (`packageScope = androidx/kotlin/kotlinx`). That release build crashed on start with an `IllegalAccessError` inside kotlinx.coroutines. With the scope removed, R8 optimizes everything; the libraries' own keep rules (kotlinx.serialization, Room) are enough, and the APK is smaller (2.0 MB). Checked on a phone: programs, extras, a workout, History, backup screens and restoring after the app is killed.
+
+## 2026-11-21: Release signing key
+`~/keys/repbook.jks` (PKCS12, RSA 4096, alias `repbook`), created for 1.0.0. Its path and password are in `keystore.properties` (git-ignored). The owner keeps backups; without this key the app can't be updated in place.
