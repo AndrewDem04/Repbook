@@ -4,6 +4,10 @@ All notable changes to Repbook for Android. Newest first. Agents: add a line und
 
 ## Unreleased
 
+## 1.0.0 (2026-11-21)
+
+- Fixed: the release build crashed on start. R8 now optimizes the whole app instead of only the libraries.
+- Fixed: a warning that the program JSON reader for extras was less visible than the type it reads.
 - Package name and application ID changed from `com.example.repbook` to `com.andreas.repbook` (before the first release, so no installed data is affected).
 - UI tests run on a real phone: the test taps "Allow" on the notification permission dialog (UI Automator, test only), because some phones refuse to grant it from a test.
 - Checked on a phone that an unfinished workout survives the app being killed.
