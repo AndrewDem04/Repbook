@@ -44,7 +44,7 @@ Boxes marked **(on phone)** need a real phone or emulator; they can't be checked
 - [x] Rest bar: end-timestamp timer, +15 s, Skip, green finished state, one vibration, a notification when backgrounded (asks for `POST_NOTIFICATIONS` on Android 13+ the first time, and works without it).
 - [x] Keep screen on (setting).
 - [x] Finish and discard with inline confirmation and the "nothing logged" message.
-- [ ] **(on phone)** Survives process death: test with "Don't keep activities" and `adb shell am kill`. Every change is saved to the database immediately, so it should; this still needs checking on a phone.
+- [x] **(on phone)** Survives process death. Checked on a OnePlus CPH2653 (Android 16): a typed weight, a ticked set and the rest timer survive `adb shell am kill` and `am force-stop` (the Resume card brings the workout back).
 - [x] UI test: start Day 1 → log 2 sets → swap exercise 2 → finish → History shows it. (Passes on a OnePlus CPH2653, Android 16.)
 
 ## M6. History
