@@ -44,6 +44,10 @@
         <item quantity="one">%1$d exercise</item>
         <item quantity="other">%1$d exercises</item>
     </plurals>
+    <plurals name="extra_count">
+        <item quantity="one">%1$d done</item>
+        <item quantity="other">%1$d done</item>
+    </plurals>
     <plurals name="set_count">
         <item quantity="one">%1$d set</item>
         <item quantity="other">%1$d sets</item>
@@ -89,6 +93,7 @@
     <string name="cd_set_row">%1$s, %2$s kilograms, %3$s reps, %4$s</string>
     <string name="cd_done">done</string>
     <string name="cd_not_done">not done</string>
+    <string name="cd_extra_row">%1$s, %2$s</string>
 
     <!-- Rest timer -->
     <string name="rest">Rest</string>

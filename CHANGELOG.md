@@ -4,6 +4,8 @@ All notable changes to Repbook for Android. Newest first. Agents: add a line und
 
 ## Unreleased
 
+- Rows on an Extra screen (such as stretches) can be ticked off. Each day's ticks are logged as one entry in History.
+
 ## 1.0.0 (2026-11-21)
 
 - Fixed: the release build crashed on start. R8 now optimizes the whole app instead of only the libraries.

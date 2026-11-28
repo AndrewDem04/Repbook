@@ -20,7 +20,13 @@ data class Workout(
     val startedAt: Long,
     val finishedAt: Long?,
     val exercises: List<LoggedExercise>,
-)
+) {
+    /** True for ticks on an extra (such as stretching) rather than a program day. */
+    val isExtra: Boolean get() = dayIndex < 0
+}
+
+/** The [Workout.dayIndex] used for ticks on the extra at [extraIndex]. */
+fun extraDayIndex(extraIndex: Int): Int = -1 - extraIndex
 
 data class LoggedExercise(
     val id: Long,

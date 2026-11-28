@@ -140,13 +140,18 @@ private fun HistoryCard(workout: Workout, expanded: Boolean, onToggle: () -> Uni
                 Text(meta, style = RepbookTheme.type.secondary, color = colors.muted)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    stringResource(R.string.history_volume, Format.volume(WorkoutMath.volumeKg(workout))),
-                    style = RepbookTheme.type.number.copy(fontSize = RepbookTheme.type.button.fontSize),
-                    textAlign = TextAlign.End,
-                )
-                val sets = WorkoutMath.setCount(workout)
-                Text(pluralStringResource(R.plurals.set_count, sets, sets), style = RepbookTheme.type.label, color = colors.muted)
+                if (workout.isExtra) {
+                    val count = workout.exercises.size
+                    Text(pluralStringResource(R.plurals.extra_count, count, count), style = RepbookTheme.type.label, color = colors.muted)
+                } else {
+                    Text(
+                        stringResource(R.string.history_volume, Format.volume(WorkoutMath.volumeKg(workout))),
+                        style = RepbookTheme.type.number.copy(fontSize = RepbookTheme.type.button.fontSize),
+                        textAlign = TextAlign.End,
+                    )
+                    val sets = WorkoutMath.setCount(workout)
+                    Text(pluralStringResource(R.plurals.set_count, sets, sets), style = RepbookTheme.type.label, color = colors.muted)
+                }
             }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
@@ -173,7 +178,7 @@ private fun HistoryCard(workout: Workout, expanded: Boolean, onToggle: () -> Uni
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(exercise.displayName, style = RepbookTheme.type.body, modifier = Modifier.weight(1f))
-                        Text(
+                        if (!workout.isExtra) Text(
                             exercise.sets.joinToString("  ") { Format.set(it.weightKg, it.reps) },
                             style = RepbookTheme.type.numberSmall,
                             color = colors.muted,

@@ -15,7 +15,7 @@ Version 1 matches the web app (`reference/web-app/repbook-web.html`, screenshots
 | Optional sets | Extra sets to do if there's time (`optionalSets`); shown after base sets |
 | Alternative | Another exercise to use when the machine is taken |
 | Workout | One logged session of a day: started, in progress, then finished or discarded |
-| Extras | Reference lists in a program, such as Core or Stretching. Read-only. |
+| Extras | Lists in a program, such as Core or Stretching. Rows can be ticked off; ticks are logged in History. |
 
 ## Navigation
 
@@ -75,13 +75,21 @@ The main screen. Its layout copies `03-workout-*.png`.
 
 ### 4. Extra
 
-The extra's title and subtitle, then one section per group with rows of "name — detail". Read-only.
+The extra's title and subtitle, then one section per group with rows of "name — detail".
+
+Each row has a ✓ button (the same one as a set on the Workout screen). Ticking a row logs it straight away in History:
+
+- All rows ticked in one extra on the same calendar day form one History entry, named after the extra ("Stretching"), with the program name. Its time runs from the first tick to the last.
+- Unticking removes the row from that entry; unticking the last row removes the entry.
+- The next day starts with nothing ticked. Ticks don't affect a workout in progress, and don't count as workouts on the Programs list.
+- Rows are matched by name (trimmed, case-insensitive), so two rows with the same name tick together.
 
 ### 5. History
 
 - Title "History", eyebrow "Progress". "Workout saved" banner right after finishing.
 - Newest first. Each card: a color bar, "Day 2 · Back · Biceps · Rear/Side Delts", "Tue, Nov 17 · program name · 72 min", and on the right the total volume (Σ weight × reps, rounded, with thousands separators) and the set count.
 - Tap to expand: one row per exercise with its sets as "55×10 55×10 55×9".
+- Entries from an extra (see Extra) show no volume, the number of ticked rows instead of sets, and just the row names when expanded.
 - Long-press or the ⋮ menu: **Delete workout**, with inline confirmation ("Delete this workout? It will be removed from History. This can't be undone.").
 - Empty state: "No workouts yet. Start a day from your program and tap Finish workout when you're done. It will show up here."
 

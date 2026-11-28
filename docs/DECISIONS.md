@@ -68,3 +68,7 @@ Manrope and JetBrains Mono, as variable fonts from Google Fonts (`res/font`). Bo
 
 ## 2026-11-21: Release signing key
 `~/keys/repbook.jks` (PKCS12, RSA 4096, alias `repbook`), created for 1.0.0. Its path and password are in `keystore.properties` (git-ignored). The owner keeps backups; without this key the app can't be updated in place.
+
+## 2026-11-28: Ticked extras are stored as finished workouts
+Ticking a row on an Extra screen (e.g. a stretch) logs it in History. It is stored in the existing tables, with no schema change: one FINISHED `workout` row per extra per day with `dayIndex = -1 - extraIndex`, and each ticked row as a `logged_exercise` with one done `logged_set` (no weight or reps).
+**Why:** no migration, and History, delete and backup/import work unchanged. The "last done" dates and the per-program workout count skip negative day indexes.

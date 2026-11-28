@@ -68,7 +68,7 @@ Programs are documents, so they're stored as validated JSON. Workouts are normal
 | id | INTEGER PK auto | |
 | programId | TEXT | not a foreign key, because history outlives deleted programs |
 | programName | TEXT | copied when the workout starts |
-| dayIndex | INTEGER | |
+| dayIndex | INTEGER | the program day; negative for ticks on an extra: `-1 - extraIndex` (see DECISIONS) |
 | dayName, dayTitle | TEXT | copied; dayTitle is the day subtitle, or its title when there is none (as in the web app) |
 | dayColor | TEXT | hex such as `#ff6b4a`, copied |
 | status | TEXT | `ACTIVE` or `FINISHED`. At most one ACTIVE row (enforced in the repository) |

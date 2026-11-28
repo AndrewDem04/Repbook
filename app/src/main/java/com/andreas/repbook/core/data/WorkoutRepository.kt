@@ -11,8 +11,11 @@ import com.andreas.repbook.core.model.LastTime
 import com.andreas.repbook.core.model.Program
 import com.andreas.repbook.core.model.Workout
 import com.andreas.repbook.core.model.exerciseKey
+import com.andreas.repbook.core.model.extraDayIndex
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.time.Instant
+import java.time.ZoneId
 
 /**
  * Workouts: the one in progress and the finished history.
@@ -148,6 +151,65 @@ class WorkoutRepository(
 
     suspend fun delete(workoutId: Long) = dao.delete(workoutId)
 
+    // ---- Ticks on an extra, such as stretching ----
+
+    /** Keys ([exerciseKey]) of the rows of an extra ticked today. */
+    fun observeExtraTicks(programId: String, extraIndex: Int): Flow<Set<String>> =
+        // shortcut: "today" is fixed when the screen opens, so a screen left open past midnight shows yesterday until reopened.
+        dao.observeFinishedSince(programId, extraDayIndex(extraIndex), startOfToday())
+            .map { session -> session?.exercises.orEmpty().map { it.exercise.performedKey }.toSet() }
+
+    /**
+     * Ticks or unticks a row of an extra. Today's ticks for one extra are one finished workout
+     * in History; it is created on the first tick and deleted when the last tick is removed.
+     */
+    suspend fun toggleExtraItem(program: Program, extraIndex: Int, itemName: String) = db.withTransaction {
+        val dayIndex = extraDayIndex(extraIndex)
+        val session = dao.getFinishedSince(program.id, dayIndex, startOfToday())
+        val key = exerciseKey(itemName)
+        val ticked = session?.exercises?.find { it.exercise.performedKey == key }
+        if (session != null && ticked != null) {
+            dao.deleteExercise(ticked.exercise.id)
+            if (session.exercises.size == 1) dao.delete(session.workout.id)
+            return@withTransaction
+        }
+        val time = now()
+        val workoutId = session?.workout?.id ?: dao.insertWorkout(
+            WorkoutEntity(
+                programId = program.id,
+                programName = program.name,
+                dayIndex = dayIndex,
+                dayName = program.extras[extraIndex].title,
+                dayTitle = "",
+                dayColor = EXTRA_COLOR,
+                status = WorkoutEntity.FINISHED,
+                startedAt = time,
+                finishedAt = time,
+            ),
+        )
+        val exerciseId = dao.insertExercise(
+            LoggedExerciseEntity(
+                workoutId = workoutId,
+                position = (session?.exercises?.maxOfOrNull { it.exercise.position } ?: -1) + 1,
+                plannedName = itemName,
+                performedName = itemName,
+                performedKey = key,
+                localName = null,
+                targetSets = 1,
+                optionalSets = 0,
+                targetReps = "",
+                restSeconds = 0,
+            ),
+        )
+        dao.insertSets(listOf(LoggedSetEntity(exerciseId = exerciseId, setIndex = 0, isOptional = false, done = true, completedAt = time)))
+        dao.markFinished(workoutId, time)
+    }
+
+    private fun startOfToday(): Long {
+        val zone = ZoneId.systemDefault()
+        return Instant.ofEpochMilli(now()).atZone(zone).toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli()
+    }
+
     // ---- Used by backup ----
 
     suspend fun getFinished(): List<Workout> = dao.getFinished().map { it.toModel() }
@@ -203,5 +265,10 @@ class WorkoutRepository(
             )
         }
         true
+    }
+
+    private companion object {
+        /** History color bar for extras; the light theme's muted grey. */
+        const val EXTRA_COLOR = "#6f6d78"
     }
 }

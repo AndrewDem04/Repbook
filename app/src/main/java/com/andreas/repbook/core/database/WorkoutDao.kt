@@ -27,17 +27,38 @@ interface WorkoutDao {
     @Query("SELECT * FROM workout WHERE status = 'FINISHED' ORDER BY finishedAt")
     suspend fun getFinished(): List<WorkoutWithExercises>
 
-    @Query("SELECT programId, COUNT(*) AS count FROM workout WHERE status = 'FINISHED' GROUP BY programId")
+    @Query("SELECT programId, COUNT(*) AS count FROM workout WHERE status = 'FINISHED' AND dayIndex >= 0 GROUP BY programId")
     fun observeCountsPerProgram(): Flow<List<ProgramWorkoutCount>>
 
     @Query(
         """
         SELECT dayIndex, MAX(finishedAt) AS finishedAt FROM workout
-        WHERE status = 'FINISHED' AND programId = :programId
+        WHERE status = 'FINISHED' AND programId = :programId AND dayIndex >= 0
         GROUP BY dayIndex
         """,
     )
     fun observeLastFinishedPerDay(programId: String): Flow<List<DayLastFinished>>
+
+    /** The newest finished workout of a program day (or extra) that started at or after [since]. */
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM workout WHERE status = 'FINISHED' AND programId = :programId
+        AND dayIndex = :dayIndex AND startedAt >= :since
+        ORDER BY startedAt DESC LIMIT 1
+        """,
+    )
+    fun observeFinishedSince(programId: String, dayIndex: Int, since: Long): Flow<WorkoutWithExercises?>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM workout WHERE status = 'FINISHED' AND programId = :programId
+        AND dayIndex = :dayIndex AND startedAt >= :since
+        ORDER BY startedAt DESC LIMIT 1
+        """,
+    )
+    suspend fun getFinishedSince(programId: String, dayIndex: Int, since: Long): WorkoutWithExercises?
 
     /** The most recent finished exercise with this key, with its sets. Used for "Last time". */
     @Transaction
@@ -108,6 +129,10 @@ interface WorkoutDao {
 
     @Query("UPDATE workout SET status = 'FINISHED', finishedAt = :finishedAt WHERE id = :workoutId")
     suspend fun markFinished(workoutId: Long, finishedAt: Long)
+
+    /** Deleting an exercise also deletes its sets (foreign key cascade). */
+    @Query("DELETE FROM logged_exercise WHERE id = :exerciseId")
+    suspend fun deleteExercise(exerciseId: Long)
 
     /** Deleting a workout also deletes its exercises and sets (foreign key cascade). */
     @Query("DELETE FROM workout WHERE id = :workoutId")

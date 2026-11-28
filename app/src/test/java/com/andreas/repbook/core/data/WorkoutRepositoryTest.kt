@@ -189,4 +189,37 @@ class WorkoutRepositoryTest {
         assertNull(t.workouts.observeActive().first())
         assertTrue(t.workouts.observeFinished().first().isEmpty())
     }
+
+    @Test
+    fun `ticks on an extra are one history entry per day`() = runTest {
+        val stretching = program.extras.indexOfFirst { it.title == "Stretching" }
+        t.workouts.toggleExtraItem(program, stretching, "Pigeon stretch")
+        t.clock += 60_000
+        t.workouts.toggleExtraItem(program, stretching, "Butterfly stretch")
+        assertEquals(setOf("pigeon stretch", "butterfly stretch"), t.workouts.observeExtraTicks(program.id, stretching).first())
+
+        val entry = t.workouts.observeFinished().first().single()
+        assertTrue(entry.isExtra)
+        assertEquals("Stretching", entry.dayName)
+        assertEquals(listOf("Pigeon stretch", "Butterfly stretch"), entry.exercises.map { it.performedName })
+        assertEquals(t.clock, entry.finishedAt)
+        // Extras are not workouts of a day and don't count as workouts.
+        assertTrue(t.workouts.observeWorkoutCounts().first().isEmpty())
+        assertTrue(t.workouts.observeLastFinishedPerDay(program.id).first().isEmpty())
+
+        // Unticking removes the row, and the last one removes the entry.
+        t.workouts.toggleExtraItem(program, stretching, "pigeon stretch ")
+        assertEquals(setOf("butterfly stretch"), t.workouts.observeExtraTicks(program.id, stretching).first())
+        t.workouts.toggleExtraItem(program, stretching, "Butterfly stretch")
+        assertTrue(t.workouts.observeFinished().first().isEmpty())
+    }
+
+    @Test
+    fun `ticks on an extra start fresh the next day and keep yesterday`() = runTest {
+        t.workouts.toggleExtraItem(program, 0, "Plank")
+        t.clock += 24 * 60 * 60_000L
+        assertTrue(t.workouts.observeExtraTicks(program.id, 0).first().isEmpty())
+        t.workouts.toggleExtraItem(program, 0, "Plank")
+        assertEquals(2, t.workouts.observeFinished().first().size)
+    }
 }

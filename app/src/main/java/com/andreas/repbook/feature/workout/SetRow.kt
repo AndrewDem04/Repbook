@@ -162,7 +162,7 @@ private fun Modifier.fieldBorder(color: Color, dashed: Boolean): Modifier = draw
 }
 
 @Composable
-private fun DoneToggle(done: Boolean, description: String, onClick: () -> Unit) {
+internal fun DoneToggle(done: Boolean, description: String, onClick: () -> Unit) {
     val colors = RepbookTheme.colors
     val shape = RoundedCornerShape(10.dp)
     Box(
